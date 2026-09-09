@@ -4,13 +4,13 @@
 
 <h2>中国古诗词 API 服务</h2>
 
-[![CI](https://github.com/ericismyeldestson/chinese-poetry-api/actions/workflows/test.yml/badge.svg)](https://github.com/ericismyeldestson/chinese-poetry-api/actions/workflows/test.yml)
-[![Container](https://img.shields.io/badge/container-GHCR-blue?logo=github)](https://github.com/ericismyeldestson/chinese-poetry-api/pkgs/container/chinese-poetry-api)
+[![CI](https://github.com/ericismyeldestson/chinese-poetry-service/actions/workflows/test.yml/badge.svg)](https://github.com/ericismyeldestson/chinese-poetry-service/actions/workflows/test.yml)
+[![Legacy container](https://img.shields.io/badge/legacy_container-GHCR-blue?logo=github)](https://github.com/ericismyeldestson/chinese-poetry-api/pkgs/container/chinese-poetry-api)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
-[![License](https://img.shields.io/github/license/ericismyeldestson/chinese-poetry-api)](LICENSE)
+[![License](https://img.shields.io/github/license/ericismyeldestson/chinese-poetry-service)](LICENSE)
 
 由 `ericismyeldestson` 独立维护的 Go 中国古诗词 API，支持 REST、GraphQL 和简繁文本变体。
-本项目保留上游 Git/GPL 历史，但拥有独立的构建、数据和发布治理；详见
+本仓库是保留上游 Git/GPL 历史的 standalone 接续仓库；详见
 [INDEPENDENCE.md](INDEPENDENCE.md)、[UPSTREAM_HISTORY.md](UPSTREAM_HISTORY.md) 和 [NOTICE](NOTICE)。
 
 > 数据质量声明：当前语料是互联网汇编数据，不是权威校勘本。朝代、作者、异文和简繁转换必须通过本项目的数据质量门禁；用于研究、出版或训练标签前仍需复核。
@@ -18,6 +18,12 @@
 </div>
 
 ## 当前能力
+
+> **迁移候选，尚无 standalone 原生正式发布。** Go module 为
+> `github.com/ericismyeldestson/chinese-poetry-service/v2`。远端 CI 仍关闭，
+> 下方 v1.1.x 数据和镜像均属于旧仓库，不代表新仓库已完成 CI 或发布验收。
+> 本地启动/数据验证继续显式使用旧 v1.1.0 数据；这不是已批准的正式 v2 bridge 发布。
+> 身份边界和待办见 [V2_MIGRATION.md](V2_MIGRATION.md)。
 
 - Go API 服务与 SQLite FTS5 搜索，提供 REST 和 GraphQL 接口
 - 同一 schema 中保存 `zh-Hans` 与 `zh-Hant` 两套文本变体
@@ -30,7 +36,7 @@
 
 ### 使用 Docker（推荐）
 
-独立版 **v1.1.0** 是第一个实际稳定数据与镜像发布。公开的 annotated
+旧仓库的 **v1.1.0** 是第一个实际稳定数据与镜像发布。旧仓库公开的 annotated
 `v1.0.0` 候选标签仍指向 `7e0fc7d1b59ab1488a0e532017fdc2271a49e37f`，并保留为
 审计记录：其 [Release Data run 31760804843](https://github.com/ericismyeldestson/chinese-poetry-api/actions/runs/31760804843)
 在创建任何发布物之前被 Go 1.25.12 标准库的可达漏洞门阻止，没有生成 Actions
@@ -84,7 +90,7 @@ make run-server
 
 ```bash
 # 完整克隆（包含 submodules）
-git clone --recurse-submodules https://github.com/ericismyeldestson/chinese-poetry-api.git
+git clone --recurse-submodules https://github.com/ericismyeldestson/chinese-poetry-service.git
 ```
 
 如果已经克隆了仓库，可以单独更新 submodules：

@@ -247,7 +247,7 @@ dev:
 ## docker-build: 构建Docker镜像
 docker-build:
 	@echo "$(BLUE)构建Docker镜像...$(NC)"
-	@docker build -t ghcr.io/ericismyeldestson/chinese-poetry-api:dev .
+	@docker build -t chinese-poetry-service:dev .
 	@echo "$(GREEN)✓ Docker镜像构建完成$(NC)"
 
 ## docker-run: 运行Docker容器

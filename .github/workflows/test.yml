@@ -220,7 +220,7 @@ jobs:
         run: |
           jq -e --arg revision "$EXPECTED_REVISION" '
             .labels["org.opencontainers.image.source"] ==
-              "https://github.com/ericismyeldestson/chinese-poetry-api" and
+              "https://github.com/ericismyeldestson/chinese-poetry-service" and
             .labels["org.opencontainers.image.revision"] == $revision and
             .labels["org.opencontainers.image.licenses"] == "GPL-3.0-only"
           ' <<<"$METADATA_JSON" >/dev/null

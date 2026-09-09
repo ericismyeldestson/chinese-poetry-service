@@ -16,7 +16,7 @@ expected_version=$3
 expected_data_tag=$4
 evidence_dir=${5:-}
 
-[[ $image_ref =~ ^ghcr\.io/ericismyeldestson/chinese-poetry-api@sha256:[0-9a-f]{64}$ ]] ||
+[[ $image_ref =~ ^ghcr\.io/ericismyeldestson/chinese-poetry-service@sha256:[0-9a-f]{64}$ ]] ||
     die "image reference must pin the official GHCR image by sha256 digest"
 [[ $expected_revision =~ ^[0-9a-f]{40}$ ]] || die "invalid expected revision"
 [[ $expected_version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "invalid image version"
@@ -24,7 +24,7 @@ evidence_dir=${5:-}
 [[ -n ${GITHUB_REPOSITORY:-} && -n ${GITHUB_RUN_ID:-} &&
     ${GITHUB_RUN_ATTEMPT:-} =~ ^[1-9][0-9]*$ ]] ||
     die "GitHub workflow identity is required"
-[[ $GITHUB_REPOSITORY == ericismyeldestson/chinese-poetry-api ]] ||
+[[ $GITHUB_REPOSITORY == ericismyeldestson/chinese-poetry-service ]] ||
     die "unexpected GitHub repository identity"
 
 for command in docker jq mktemp cp; do
@@ -123,7 +123,7 @@ jq -e \
         .value.config.User == "10001:10001" and
         .value.config.Entrypoint == ["./startup.sh"] and
         .value.config.Labels["org.opencontainers.image.source"] ==
-            "https://github.com/ericismyeldestson/chinese-poetry-api" and
+            "https://github.com/ericismyeldestson/chinese-poetry-service" and
         .value.config.Labels["org.opencontainers.image.revision"] == $revision and
         .value.config.Labels["org.opencontainers.image.version"] == $version and
         .value.config.Labels["org.opencontainers.image.licenses"] ==
@@ -156,7 +156,7 @@ jq -e '
         has_package("musl-dev") and has_package("sqlite-dev");
     def is_runtime:
         any(.packages[];
-            .name == "github.com/ericismyeldestson/chinese-poetry-api") and
+            .name == "github.com/ericismyeldestson/chinese-poetry-service/v2") and
         has_package("ca-certificates") and has_package("curl") and
         has_package("gzip") and has_package("sqlite") and has_package("tzdata");
     def package_version($name):
@@ -231,10 +231,10 @@ jq -e \
         (
             .value.SLSA.buildDefinition.externalParameters.request.root.request.args[
                 "vcs:source"
-            ] == "https://github.com/ericismyeldestson/chinese-poetry-api" or
+            ] == "https://github.com/ericismyeldestson/chinese-poetry-service" or
             .value.SLSA.buildDefinition.externalParameters.request.root.request.args[
                 "vcs:source"
-            ] == "https://github.com/ericismyeldestson/chinese-poetry-api.git"
+            ] == "https://github.com/ericismyeldestson/chinese-poetry-service.git"
         ) and
         (.value.SLSA.buildDefinition.resolvedDependencies | type) == "array" and
         (.value.SLSA.buildDefinition.resolvedDependencies | length) > 0 and

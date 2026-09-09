@@ -1,4 +1,4 @@
-module github.com/ericismyeldestson/chinese-poetry-api
+module github.com/ericismyeldestson/chinese-poetry-service/v2
 
 go 1.25.0
 

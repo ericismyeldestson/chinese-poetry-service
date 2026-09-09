@@ -146,7 +146,7 @@ for arch in amd64 arm64; do
         .config.Entrypoint == ["./startup.sh"] and
         .config.Labels["org.opencontainers.image.revision"] == $revision and
         .config.Labels["org.opencontainers.image.source"] ==
-            "https://github.com/ericismyeldestson/chinese-poetry-api" and
+            "https://github.com/ericismyeldestson/chinese-poetry-service" and
         .config.Labels["org.opencontainers.image.licenses"] == "GPL-3.0-only"
     ' "$config" >/dev/null || die "linux/$arch runtime config contract failed"
 
@@ -319,7 +319,7 @@ for arch in amd64 arm64; do
         if jq -e '
             . as $statement |
             any($statement.predicate.packages[];
-                .name == "github.com/ericismyeldestson/chinese-poetry-api") and
+                .name == "github.com/ericismyeldestson/chinese-poetry-service/v2") and
             all(["ca-certificates", "curl", "gzip", "sqlite", "tzdata"][];
                 . as $name |
                 any($statement.predicate.packages[];
@@ -386,10 +386,10 @@ for arch in amd64 arm64; do
             "vcs:revision"] == $revision and
         (.predicate.buildDefinition.externalParameters.request.root.request.args[
             "vcs:source"] ==
-            "https://github.com/ericismyeldestson/chinese-poetry-api" or
+            "https://github.com/ericismyeldestson/chinese-poetry-service" or
          .predicate.buildDefinition.externalParameters.request.root.request.args[
             "vcs:source"] ==
-            "https://github.com/ericismyeldestson/chinese-poetry-api.git") and
+            "https://github.com/ericismyeldestson/chinese-poetry-service.git") and
         (.predicate.buildDefinition.resolvedDependencies | type) == "array" and
         (.predicate.buildDefinition.resolvedDependencies | length) >= 2 and
         all(.predicate.buildDefinition.resolvedDependencies[];

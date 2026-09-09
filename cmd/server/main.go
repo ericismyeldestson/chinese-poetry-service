@@ -21,12 +21,12 @@ import (
 	"github.com/vektah/gqlparser/v2/ast"
 	"go.uber.org/zap"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/api/rest"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/config"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph/generated"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/logger"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/api/rest"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/config"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph/generated"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/logger"
 )
 
 func newGraphQLServer(resolver *graph.Resolver, cfg config.GraphQLConfig) *handler.Server {

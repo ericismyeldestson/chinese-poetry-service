@@ -1,9 +1,9 @@
 package graph
 
 import (
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph/generated"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph/model"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph/generated"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph/model"
 )
 
 const (

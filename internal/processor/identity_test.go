@@ -10,8 +10,8 @@ import (
 
 	"github.com/vbauerster/mpb/v8"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/loader"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/loader"
 )
 
 func TestCanonicalIdentityGoldenVector(t *testing.T) {

@@ -5,7 +5,7 @@ github.com/acarl005/stripansi,https://github.com/acarl005/stripansi/blob/5a71ef0
 github.com/agnivade/levenshtein,https://github.com/agnivade/levenshtein/blob/v1.2.1/License.txt,MIT
 github.com/clipperhouse/uax29/v2/graphemes,https://github.com/clipperhouse/uax29/blob/v2.7.0/LICENSE,MIT
 github.com/coder/websocket,https://github.com/coder/websocket/blob/v1.8.15/LICENSE.txt,ISC
-github.com/ericismyeldestson/chinese-poetry-api,https://github.com/ericismyeldestson/chinese-poetry-api/blob/HEAD/LICENSE,GPL-3.0
+github.com/ericismyeldestson/chinese-poetry-service/v2,https://github.com/ericismyeldestson/chinese-poetry-service/blob/HEAD/LICENSE,GPL-3.0
 github.com/fhluo/hanconv/go,https://github.com/fhluo/hanconv/blob/go/v0.3.0/go/LICENSE,MIT
 github.com/fsnotify/fsnotify,https://github.com/fsnotify/fsnotify/blob/v1.9.0/LICENSE,BSD-3-Clause
 github.com/gabriel-vasile/mimetype,https://github.com/gabriel-vasile/mimetype/blob/v1.4.13/LICENSE,MIT

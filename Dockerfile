@@ -7,7 +7,7 @@ FROM golang:1.25.13-alpine3.23@sha256:4ce6af6747b07e99ca3a57eadb77565787390a41b0
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
 ARG VCS_REF=unknown
 
-LABEL org.opencontainers.image.source="https://github.com/ericismyeldestson/chinese-poetry-api" \
+LABEL org.opencontainers.image.source="https://github.com/ericismyeldestson/chinese-poetry-service" \
       org.opencontainers.image.licenses="GPL-3.0-only" \
       org.opencontainers.image.revision="$VCS_REF"
 
@@ -42,7 +42,7 @@ FROM alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6ee
 
 ARG VCS_REF=unknown
 
-LABEL org.opencontainers.image.source="https://github.com/ericismyeldestson/chinese-poetry-api" \
+LABEL org.opencontainers.image.source="https://github.com/ericismyeldestson/chinese-poetry-service" \
       org.opencontainers.image.licenses="GPL-3.0-only" \
       org.opencontainers.image.revision="$VCS_REF"
 

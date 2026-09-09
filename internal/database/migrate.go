@@ -11,7 +11,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/classifier"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/classifier"
 )
 
 // DB 是对 gorm.DB 连接的封装。
