@@ -3,7 +3,7 @@ name: Release Data
 on:
   push:
     tags:
-      - "v*.*.0"
+      - v2.0.0
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -14,33 +14,37 @@ permissions:
 
 jobs:
   build-data:
+    if: github.repository_id == '1362108702'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - name: Validate stable data-release tag
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.0$ ]]; then
-            echo "Data releases require a stable vMAJOR.MINOR.0 tag" >&2
-            exit 1
-          fi
       - name: Checkout exact source and data revisions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
           submodules: recursive
-      - name: Verify image-to-data version pairing
+      - name: Verify the annotated standalone release tag and data defaults
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          grep -Fq "DATA_RELEASE_VERSION=${RELEASE_TAG}" Dockerfile
+          set -euo pipefail
+          [[ $GITHUB_REF == refs/tags/v2.0.0 ]]
+          [[ $(git cat-file -t "$GITHUB_REF") == tag ]]
+          [[ $(git rev-parse "${GITHUB_REF}^{commit}") == "$GITHUB_SHA" ]]
+          [[ $(git rev-parse refs/remotes/origin/main) == "$GITHUB_SHA" ]]
+          jq -e --arg repo "https://github.com/${GITHUB_REPOSITORY}.git" \
+            --arg tag "$RELEASE_TAG" --argjson id "$GITHUB_REPOSITORY_ID" '
+              .pipeline.repository == $repo and
+              .distribution.repository_id == $id and .distribution.data_release_tag == $tag
+            ' data/source-manifest.json >/dev/null
+          grep -Fxq "    DATA_RELEASE_VERSION=${RELEASE_TAG}" Dockerfile
           grep -Fq "DATA_RELEASE_VERSION: \${DATA_RELEASE_VERSION:-${RELEASE_TAG}}" docker-compose.yml
+          grep -Fxq "DATA_RELEASE_VERSION=\${DATA_RELEASE_VERSION:-${RELEASE_TAG}}" scripts/startup.sh
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.25.13
+          go-version: 1.26.11
           cache: true
       - name: Verify pinned source contract
         run: sh scripts/verify-data-contract.sh --contract-only
@@ -53,7 +57,7 @@ jobs:
           go vet -tags sqlite_fts5 ./...
           sh scripts/verify-license-contract.sh
       - name: Scan reachable Go vulnerabilities before creating any release
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 -tags sqlite_fts5 ./...
       - name: Build processor
         env:
           CGO_ENABLED: 1
@@ -63,6 +67,7 @@ jobs:
       - name: Verify generated database contract
         run: |
           test -s poetry.db.source-report.json
+          [[ $(wc -c <poetry.db) -eq $(jq -er '.distribution.raw_database_bytes' data/source-manifest.json) ]]
           sh scripts/verify-data-contract.sh \
             --database poetry.db \
             --source-report poetry.db.source-report.json
@@ -92,7 +97,7 @@ jobs:
           jq -n \
             --arg source_repository "https://github.com/chinese-poetry/chinese-poetry.git" \
             --arg source_commit "$(git -C poetry-data rev-parse HEAD)" \
-            --arg pipeline_repository "https://github.com/${{ github.repository }}.git" \
+            --arg pipeline_repository "https://github.com/${GITHUB_REPOSITORY}.git" \
             --arg pipeline_commit "$PIPELINE_COMMIT" \
             --arg generated_at "$GENERATED_AT" \
             --arg release_tag "$RELEASE_TAG" \
@@ -149,29 +154,24 @@ jobs:
   publish-data:
     needs: build-data
     runs-on: ubuntu-latest
+    outputs:
+      release_id: ${{ steps.release.outputs.id }}
     permissions:
       contents: write
       attestations: write
       id-token: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Download the read-only build product
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: poetry-data-release-${{ github.sha }}
           path: release-assets
-      - name: Refuse to mutate an existing release and recheck assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
+      - name: Recheck the local asset set and checksums
         run: |
-          if gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" >/tmp/existing-release.json 2>/tmp/release-error; then
-            echo "Release ${RELEASE_TAG} already exists; immutable releases are never overwritten" >&2
-            exit 1
-          fi
-          grep -q 'HTTP 404' /tmp/release-error || {
-            cat /tmp/release-error >&2
-            exit 1
-          }
+          set -euo pipefail
           expected='NOTICE checksums.txt chinese-poetry-MIT.txt data-source-manifest.json hanconv-MIT.txt opencc-dictionaries-Apache-2.0.txt opencc-dictionaries.SHA256 poetry.db.gz poetry.db.source-report.json'
           actual=$(find release-assets -maxdepth 1 -type f -exec basename {} \; | LC_ALL=C sort | tr '\n' ' ' | sed 's/ $//')
           [ "$actual" = "$expected" ] || {
@@ -186,41 +186,27 @@ jobs:
         uses: actions/attest-build-provenance@8beda2b7ed98355c0e97c0a63bec38ae472e66c4 # v4
         with:
           subject-path: release-assets/poetry.db.gz
-      - name: Create immutable data release
-        uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2
-        with:
-          token: ${{ github.token }}
-          working_directory: release-assets
-          target_commitish: ${{ github.sha }}
-          overwrite_files: false
-          fail_on_unmatched_files: true
-          draft: false
-          prerelease: false
-          make_latest: false
-          files: |
-            poetry.db.gz
-            checksums.txt
-            data-source-manifest.json
-            poetry.db.source-report.json
-            NOTICE
-            chinese-poetry-MIT.txt
-            hanconv-MIT.txt
-            opencc-dictionaries-Apache-2.0.txt
-            opencc-dictionaries.SHA256
-          body: |
-            ## Versioned poetry database ${{ github.ref_name }}
-
-            This database was rebuilt twice from the exact source and pipeline
-            revisions recorded in `data-source-manifest.json`; both raw SQLite
-            files and both source reports matched byte for byte. It is an
-            Internet-assembled corpus, not an authoritative critical edition.
-            Verify `checksums.txt` before use.
-
-            ```bash
-            # The image is published only after this data-release job succeeds.
-            docker run -d -p 127.0.0.1:1279:1279 -v poetry-data:/app/data \
-              ghcr.io/${{ github.repository }}:${{ github.ref_name }}
-            ```
+      - name: Verify the database signature before creating a Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if gh attestation verify release-assets/poetry.db.gz \
+              --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" \
+              --source-ref "$GITHUB_REF" --signer-digest "$GITHUB_SHA" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release-data.yml" \
+              --deny-self-hosted-runners; then
+              exit 0
+            fi
+            [[ $attempt -lt 6 ]] || exit 1
+            sleep 5
+          done
+      - name: Upload and verify all Draft assets, then publish immutably
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: bash scripts/publish-data-release.sh
 
   release-image:
     needs: publish-data
@@ -233,3 +219,4 @@ jobs:
     with:
       release_tag: ${{ github.ref_name }}
       release_sha: ${{ github.sha }}
+      data_release_id: ${{ needs.publish-data.outputs.release_id }}

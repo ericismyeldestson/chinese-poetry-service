@@ -266,14 +266,12 @@ docker-stop:
 ## install: 安装到系统
 install: build
 	@echo "$(BLUE)安装到系统...$(NC)"
-	@if [ -z "$$GOPATH" ]; then \
-		echo "$(YELLOW)GOPATH 未设置，使用 go install...$(NC)"; \
-		cd cmd/processor && go install; \
-		cd ../server && go install; \
-	else \
-		cp $(PROCESSOR_BINARY) $$GOPATH/bin/poetry-processor; \
-		cp $(SERVER_BINARY) $$GOPATH/bin/poetry-server; \
-	fi
+	@set -eu; \
+	bindir=$$(go env GOBIN); \
+	if [ -z "$$bindir" ]; then gopath=$$(go env GOPATH); bindir="$${gopath%%:*}/bin"; fi; \
+	mkdir -p "$$bindir"; \
+	install -m 755 "$(PROCESSOR_BINARY)" "$$bindir/poetry-processor"; \
+	install -m 755 "$(SERVER_BINARY)" "$$bindir/poetry-server"
 	@echo "$(GREEN)✓ 安装完成$(NC)"
 	@echo "  poetry-processor - 数据处理器"
 	@echo "  poetry-server - API服务器"
@@ -308,7 +306,9 @@ db-stats:
 
 ## release: 创建并推送版本标签
 release:  ## Create and push version tag
-	@if [ -n "$$(git status --porcelain)" ]; then \
+	@set -eu; \
+	changes=$$(git status --porcelain); \
+	if [ -n "$$changes" ]; then \
 		echo "$(RED)Error: Working directory has uncommitted changes$(NC)"; \
 		echo "$(YELLOW)Please commit or stash your changes before releasing$(NC)"; \
 		exit 1; \
@@ -374,5 +374,5 @@ release:  ## Create and push version tag
 		echo "$(YELLOW)💡 Tip: Configure GPG key to show Verified badge$(NC)"; \
 	fi; \
 	echo "$(BLUE)Pushing tag to remote...$(NC)"; \
-	git push origin $$VERSION; \
-	echo "$(GREEN)✓ Release $$VERSION completed$(NC)"
+	git push origin "refs/tags/$$VERSION"; \
+	echo "$(GREEN)✓ Tag $$VERSION pushed to origin$(NC)"

@@ -5,7 +5,7 @@
 <h2>中国古诗词 API 服务</h2>
 
 [![CI](https://github.com/ericismyeldestson/chinese-poetry-service/actions/workflows/test.yml/badge.svg)](https://github.com/ericismyeldestson/chinese-poetry-service/actions/workflows/test.yml)
-[![Legacy container](https://img.shields.io/badge/legacy_container-GHCR-blue?logo=github)](https://github.com/ericismyeldestson/chinese-poetry-api/pkgs/container/chinese-poetry-api)
+[![Releases](https://img.shields.io/badge/standalone-releases-blue?logo=github)](https://github.com/ericismyeldestson/chinese-poetry-service/releases)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
 [![License](https://img.shields.io/github/license/ericismyeldestson/chinese-poetry-service)](LICENSE)
 
@@ -19,11 +19,9 @@
 
 ## 当前能力
 
-> **迁移候选，尚无 standalone 原生正式发布。** Go module 为
-> `github.com/ericismyeldestson/chinese-poetry-service/v2`。远端 CI 仍关闭，
-> 下方 v1.1.x 数据和镜像均属于旧仓库，不代表新仓库已完成 CI 或发布验收。
-> 本地启动/数据验证继续显式使用旧 v1.1.0 数据；这不是已批准的正式 v2 bridge 发布。
-> 身份边界和待办见 [V2_MIGRATION.md](V2_MIGRATION.md)。
+Go module 为 `github.com/ericismyeldestson/chinese-poetry-service/v2`。
+v2 的主要变化是仓库、模块导入路径和发布位置；REST、GraphQL 和数据仍沿用
+现有契约。升级步骤见 [V2_MIGRATION.md](V2_MIGRATION.md)。
 
 - Go API 服务与 SQLite FTS5 搜索，提供 REST 和 GraphQL 接口
 - 同一 schema 中保存 `zh-Hans` 与 `zh-Hant` 两套文本变体
@@ -36,25 +34,16 @@
 
 ### 使用 Docker（推荐）
 
-旧仓库的 **v1.1.0** 是第一个实际稳定数据与镜像发布。旧仓库公开的 annotated
-`v1.0.0` 候选标签仍指向 `7e0fc7d1b59ab1488a0e532017fdc2271a49e37f`，并保留为
-审计记录：其 [Release Data run 31760804843](https://github.com/ericismyeldestson/chinese-poetry-api/actions/runs/31760804843)
-在创建任何发布物之前被 Go 1.25.12 标准库的可达漏洞门阻止，没有生成 Actions
-artifact、GitHub Release、数据库资产或 GHCR 镜像。`v1.1.0` 的不可变数据
-Release 与镜像已经发布；后验校验发现其镜像的自动 OCI 标签把精确的
-`GPL-3.0-only` 写成了已弃用别名 `GPL-3.0`。`v1.1.1` 的数据、测试和许可证
-门禁全部通过，但 Alpine 3.23 仓库已经替换 Dockerfile 精确固定的旧
-`sqlite-dev` revision，镜像在 push 前构建失败；该 annotated tag 同样保留为无
-Release、无镜像的审计记录。`v1.1.2` 修正 OCI 元数据与 APK 最低基线策略，
-`v1.1.3` 再将运行时 Alpine 基线升级到 3.24.1；两个 patch 镜像都继续绑定、
-校验 `v1.1.0` 的同一份数据资产，不重发数据库。
+以下命令适用于首个独立 `v2.0.0` 的数据 Release 和镜像均可用后。
+正式发布状态以 [Releases](https://github.com/ericismyeldestson/chinese-poetry-service/releases)
+和镜像仓库为准。旧仓库的历史资产不随本次迁移改写。
 
 ```bash
 docker run -d --read-only --cap-drop ALL \
   --security-opt no-new-privileges \
   -p 127.0.0.1:1279:1279 \
-  -v poetry-data:/app/data \
-  ghcr.io/ericismyeldestson/chinese-poetry-api:1.1.3
+  -v poetry-v2-data:/app/data \
+  ghcr.io/ericismyeldestson/chinese-poetry-service:v2.0.0
 ```
 
 完整配置参见 [docker-compose.yml](docker-compose.yml)。Compose 同时保留了
@@ -240,11 +229,8 @@ query {
 产品为简繁各 372,239 首、13,814 位 canonical 作者，每种语言保留 388,857 条
 来源 witness。当前审定的 SQLite 资产为 1,883,009,024 bytes；发布门禁必须在
 Linux 从零完整构建两次，要求两份数据库及来源报告逐字节一致，并分别通过
-完整契约、SQLite quick check 和外键检查。`v1.0.0` 仅是上述发布前门禁失败的
-候选标签；首个实际正式数据与镜像发布为 `v1.1.0`，严格 OCI 许可证标签从
-镜像补丁 `v1.1.2` 起固定为 `GPL-3.0-only`，当前推荐的 `v1.1.3` 镜像将运行时
-Alpine 基线升级到 3.24.1 并继续复用 `v1.1.0` 数据；`v1.1.1` 保留为构建失败且
-没有发布镜像的审计标签。
+完整契约、SQLite quick check 和外键检查。旧仓库的 v1.x 数据、镜像和失败标签
+继续保留在原位置，详见 [MIGRATION_V1.md](MIGRATION_V1.md)。
 canonical v2 先把身份字段转换为固定简体
 形态，再做分类、标题选择和作品合并。有意更换源 revision、转换器或身份算法时，
 必须审核并更新 contract，并再次完成双重建哈希门禁。运行时统计以 API `/stats`

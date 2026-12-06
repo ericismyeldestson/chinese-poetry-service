@@ -25,9 +25,9 @@ awk '
         print "ARG BUILDKIT_SBOM_SCAN_STAGE=false"
     }
 ' "$dockerfile" >"$work_dir/overridden-builder-sbom"
-sed 's/golang:1\.25\.13-alpine3\.23/golang:1.25.13-alpine3.22/' \
+sed 's/golang:1\.26\.11-alpine3\.23/golang:1.26.11-alpine3.22/' \
     "$dockerfile" >"$work_dir/wrong-base"
-sed 's/4ce6af6747b07e99ca3a57eadb77565787390a41b0039dcc8e09ec4c57cfa125/14358309a308569c32bdc37e2e0e9694be33a9d99e68afb0f5ff33cc1f695dce/' \
+sed 's/23f198931d4bd83b4f5a613bd75656257ae8bf832dcbc2db80e1050b5219ca2a/14358309a308569c32bdc37e2e0e9694be33a9d99e68afb0f5ff33cc1f695dce/' \
     "$dockerfile" >"$work_dir/wrong-builder-digest"
 sed 's/28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b/14358309a308569c32bdc37e2e0e9694be33a9d99e68afb0f5ff33cc1f695dce/' \
     "$dockerfile" >"$work_dir/wrong-runtime-digest"

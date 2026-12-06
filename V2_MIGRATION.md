@@ -1,42 +1,25 @@
-# Standalone v2 identity candidate
-This is a local migration candidate based on bootstrap main
-d2e8956a6102e2dc757dcbedd9a0a1002cce1709, not an authorized release.
+# Standalone v2 migration
 
-## Selected identity
-- Repository: ericismyeldestson/chinese-poetry-service, ID 1362108702.
-- Go module: github.com/ericismyeldestson/chinese-poetry-service/v2.
-- Native executable OCI source: https://github.com/ericismyeldestson/chinese-poetry-service.
-- No new data schema, REST/GraphQL schema, canonical IDs or dependency versions.
+`v2.0.0` is the first planned release built natively in
+`ericismyeldestson/chinese-poetry-service` (repository ID 1362108702).
+It marks a new Go module and distribution identity. REST and GraphQL interfaces,
+SQLite schema v2, canonical IDs and source inputs are unchanged.
 
-## Preserved legacy identity
-The immutable v1.1.0 data manifest, download default and validator still refer
-to ericismyeldestson/chinese-poetry-api. Local validation consumes that legacy
-data explicitly; this does not authorize a production v2 bridge release.
-Existing compose/load-test image references remain the legacy 1.1.3 image.
-Historical audit URLs and upstream notices must not be mechanically rewritten.
-The internal /usr/share/licenses/chinese-poetry-api directory and temporary
-chinese-poetry-api.oci.tar filename are retained for compatibility; they are
-not the module path or container source identity.
+| | Legacy | Standalone v2 |
+| --- | --- | --- |
+| Clone | `https://github.com/ericismyeldestson/chinese-poetry-api.git` | `https://github.com/ericismyeldestson/chinese-poetry-service.git` |
+| Go module | `github.com/ericismyeldestson/chinese-poetry-api` | `github.com/ericismyeldestson/chinese-poetry-service/v2` |
+| Container | `ghcr.io/ericismyeldestson/chinese-poetry-api:1.1.3` | `ghcr.io/ericismyeldestson/chinese-poetry-service:v2.0.0` |
+| Data | [v1.1.0](https://github.com/ericismyeldestson/chinese-poetry-api/releases/tag/v1.1.0) | [v2.0.0](https://github.com/ericismyeldestson/chinese-poetry-service/releases/tag/v2.0.0) |
 
-## Release blocker
-Neither Release Data nor Release Image is standalone-ready. Their existing
-version-derived data lookup must be redesigned and tested against an approved
-target-native tuple before use. Keep remote Actions and release workflows
-disabled. The updated executable assertions in release-image.yml do not make
-its data selection correct. No target tag, Draft Release, package or image is
-authorized, and v1.2.0 remains prohibited.
-Repository release immutability must be enabled and read back before future
-release workflow enablement, target-native release tag, Draft or publication.
+Wait until the new Release and image are available. Back up the old data volume,
+then start v2 with a fresh volume to verify a download from the new Release.
+If upgrading a deployment with custom asset URLs, update the overrides to the
+new repository. Keep the old deployment and volume available for rollback.
 
-## Gates before remote CI
-Review the local diff, regenerate GraphQL with gqlgen 0.17.94 and format,
-verify module graph and license inventory, run tests/race/vet/lint and local
-policy/startup/data contracts. Linux CI, two full database builds, amd64/arm64
-OCI/SBOM/provenance, target Codecov and fresh Ruleset bindings remain later
-gates. This candidate does not change remote settings or establish those gates.
-Keep .github/dependabot.yml.disabled out of the recognized config paths.
-
-The inherited Test workflow still contains an owner-PR GHCR upload-session
-write probe. Before allowing that event in target CI, obtain authorization for
-the exact target package permission/probe or separately review its quarantine.
-Target Codecov access is likewise not granted by this local candidate.
+The raw database must match the reviewed SHA-256
+`47ab189c42af4e598726a7fa4fdc62a6a02f304d9ce19d6be954e5670f59e001`.
+Matching bytes are a reproducible rebuild, not a transfer of the old Release.
+The new manifest, asset IDs and attestations identify the new repository and
+tagged commit. The old releases, images, lineage and notices remain at their
+original locations. See [INDEPENDENCE.md](INDEPENDENCE.md) and [NOTICE](NOTICE).
