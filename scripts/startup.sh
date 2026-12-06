@@ -6,7 +6,7 @@ DB_FILE=${DB_FILE:-poetry.db}
 DB_PATH=${DATA_DIR}/${DB_FILE}
 CHECKSUM_FILE=${DATA_DIR}/checksums.txt
 DATA_ARCHIVE_NAME=${DATA_ARCHIVE_NAME:-${DB_FILE}.gz}
-DATA_RELEASE_VERSION=${DATA_RELEASE_VERSION:-v1.1.0}
+DATA_RELEASE_VERSION=${DATA_RELEASE_VERSION:-v2.0.0}
 EXPECTED_SCHEMA_VERSION=${EXPECTED_SCHEMA_VERSION:-2}
 EXPECTED_CANONICAL_AUTHOR_ID_PREFIX=${EXPECTED_CANONICAL_AUTHOR_ID_PREFIX:-cpa:author:v1:sha256:}
 DB_INTEGRITY_MODE=${DB_INTEGRITY_MODE:-quick_check}
@@ -28,7 +28,7 @@ if [ "$DATA_RELEASE_VERSION" = "latest" ]; then
     printf 'ERROR: mutable DATA_RELEASE_VERSION=latest is not supported\n' >&2
     exit 1
 fi
-default_release_base="https://github.com/ericismyeldestson/chinese-poetry-api/releases/download/${DATA_RELEASE_VERSION}"
+default_release_base="https://github.com/ericismyeldestson/chinese-poetry-service/releases/download/${DATA_RELEASE_VERSION}"
 
 DATA_RELEASE_BASE_URL=${DATA_RELEASE_BASE_URL:-$default_release_base}
 DATA_ARCHIVE_URL=${DATA_ARCHIVE_URL:-${DATA_RELEASE_BASE_URL}/${DATA_ARCHIVE_NAME}}

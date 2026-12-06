@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/config"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/config"
 )
 
 func TestSetupRouterIgnoresSpoofedForwardedForByDefault(t *testing.T) {

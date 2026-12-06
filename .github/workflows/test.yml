@@ -26,7 +26,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.25.13
+          go-version: 1.26.11
           cache: true
 
       - name: Run golangci-lint
@@ -61,10 +61,14 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.25.13
+          go-version: 1.26.11
           cache: true
       - name: Generate coverage
-        run: go test -tags sqlite_fts5 -coverprofile=coverage.out -covermode=atomic $(go list ./... | grep -v '/generated')
+        run: |
+          set -euo pipefail
+          package_list=$(go list ./... | grep -v '/generated')
+          mapfile -t packages <<<"$package_list"
+          go test -tags sqlite_fts5 -coverprofile=coverage.out -covermode=atomic "${packages[@]}"
       - name: Upload coverage to Codecov with OIDC
         uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
         with:
@@ -81,10 +85,10 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.25.13
+          go-version: 1.26.11
           cache: true
       - name: Scan reachable Go vulnerabilities
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 -tags sqlite_fts5 ./...
 
   data-quality-contract:
     runs-on: ubuntu-latest
@@ -106,8 +110,10 @@ jobs:
         run: sh scripts/test-startup.sh
       - name: Verify container dependency policy
         run: sh scripts/test-container-dependency-policy.sh
+      - name: Test data release recovery with local fixtures
+        run: bash scripts/test-publish-data-release.sh
       - name: Lint release shell scripts
-        run: shellcheck scripts/startup.sh scripts/verify-container-dependency-policy.sh scripts/test-container-dependency-policy.sh scripts/test-ci-workflow-policy.sh scripts/test-ci-workflow-policy-regressions.sh scripts/test-required-checks.sh scripts/verify-data-contract.sh scripts/verify-license-contract.sh scripts/verify-oci-image.sh scripts/verify-published-image.sh scripts/test-startup.sh
+        run: shellcheck scripts/publish-data-release.sh scripts/verify-release-assets.sh scripts/test-publish-data-release.sh scripts/startup.sh scripts/verify-container-dependency-policy.sh scripts/test-container-dependency-policy.sh scripts/test-ci-workflow-policy.sh scripts/test-ci-workflow-policy-regressions.sh scripts/test-required-checks.sh scripts/verify-data-contract.sh scripts/verify-license-contract.sh scripts/verify-oci-image.sh scripts/verify-published-image.sh scripts/test-startup.sh
       - name: Validate Compose model
         run: docker compose config --quiet
 
@@ -138,7 +144,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.25.13
+          go-version: 1.26.11
           cache: true
       - name: Verify the pinned source contract
         run: sh scripts/verify-data-contract.sh --contract-only
@@ -220,7 +226,7 @@ jobs:
         run: |
           jq -e --arg revision "$EXPECTED_REVISION" '
             .labels["org.opencontainers.image.source"] ==
-              "https://github.com/ericismyeldestson/chinese-poetry-api" and
+              "https://github.com/ericismyeldestson/chinese-poetry-service" and
             .labels["org.opencontainers.image.revision"] == $revision and
             .labels["org.opencontainers.image.licenses"] == "GPL-3.0-only"
           ' <<<"$METADATA_JSON" >/dev/null
@@ -377,7 +383,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.25.13
+          go-version: 1.26.11
           cache: true
       - name: Verify reachable dependency licenses and bundled notices
         run: sh scripts/verify-license-contract.sh

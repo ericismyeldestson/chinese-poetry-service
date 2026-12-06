@@ -6,8 +6,13 @@
     "license": "MIT"
   },
   "pipeline": {
-    "repository": "https://github.com/ericismyeldestson/chinese-poetry-api.git",
+    "repository": "https://github.com/ericismyeldestson/chinese-poetry-service.git",
     "schema_version": 2
+  },
+  "distribution": {
+    "repository_id": 1362108702,
+    "data_release_tag": "v2.0.0",
+    "raw_database_bytes": 1883009024
   },
   "quality_contract": {
     "required_languages": ["zh-Hans", "zh-Hant"],

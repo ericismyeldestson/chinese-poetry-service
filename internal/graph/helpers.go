@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/helpers"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/helpers"
 )
 
 // Pagination 保存解析后的分页参数。

@@ -13,8 +13,8 @@ import (
 
 	"github.com/99designs/gqlgen/graphql"
 	"github.com/99designs/gqlgen/graphql/introspection"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph/model"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph/model"
 	gqlparser "github.com/vektah/gqlparser/v2"
 	"github.com/vektah/gqlparser/v2/ast"
 )
@@ -1155,7 +1155,7 @@ func (ec *executionContext) field_Query_author_args(ctx context.Context, rawArgs
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "lang",
 		func(ctx context.Context, v any) (*database.Lang, error) {
-			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx, v)
+			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1169,7 +1169,7 @@ func (ec *executionContext) field_Query_authors_args(ctx context.Context, rawArg
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "lang",
 		func(ctx context.Context, v any) (*database.Lang, error) {
-			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx, v)
+			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1207,7 +1207,7 @@ func (ec *executionContext) field_Query_dynasties_args(ctx context.Context, rawA
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "lang",
 		func(ctx context.Context, v any) (*database.Lang, error) {
-			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx, v)
+			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1221,7 +1221,7 @@ func (ec *executionContext) field_Query_poemTypes_args(ctx context.Context, rawA
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "lang",
 		func(ctx context.Context, v any) (*database.Lang, error) {
-			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx, v)
+			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1243,7 +1243,7 @@ func (ec *executionContext) field_Query_poem_args(ctx context.Context, rawArgs m
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "lang",
 		func(ctx context.Context, v any) (*database.Lang, error) {
-			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx, v)
+			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1257,7 +1257,7 @@ func (ec *executionContext) field_Query_poems_args(ctx context.Context, rawArgs 
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "lang",
 		func(ctx context.Context, v any) (*database.Lang, error) {
-			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx, v)
+			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1311,7 +1311,7 @@ func (ec *executionContext) field_Query_randomPoem_args(ctx context.Context, raw
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "lang",
 		func(ctx context.Context, v any) (*database.Lang, error) {
-			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx, v)
+			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1349,7 +1349,7 @@ func (ec *executionContext) field_Query_searchPoems_args(ctx context.Context, ra
 	args["query"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "lang",
 		func(ctx context.Context, v any) (*database.Lang, error) {
-			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx, v)
+			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1357,7 +1357,7 @@ func (ec *executionContext) field_Query_searchPoems_args(ctx context.Context, ra
 	args["lang"] = arg1
 	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "searchType",
 		func(ctx context.Context, v any) (*model.SearchType, error) {
-			return ec.unmarshalOSearchType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐSearchType(ctx, v)
+			return ec.unmarshalOSearchType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐSearchType(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1387,7 +1387,7 @@ func (ec *executionContext) field_Query_statistics_args(ctx context.Context, raw
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "lang",
 		func(ctx context.Context, v any) (*database.Lang, error) {
-			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx, v)
+			return ec.unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -1517,7 +1517,7 @@ func (ec *executionContext) _Author_dynasty(ctx context.Context, field graphql.C
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.Dynasty) graphql.Marshaler {
-			return ec.marshalODynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐDynasty(ctx, selections, v)
+			return ec.marshalODynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐDynasty(ctx, selections, v)
 		},
 		true,
 		false,
@@ -1551,7 +1551,7 @@ func (ec *executionContext) _Author_poems(ctx context.Context, field graphql.Col
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.PoemConnection) graphql.Marshaler {
-			return ec.marshalNPoemConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoemConnection(ctx, selections, v)
+			return ec.marshalNPoemConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoemConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1619,7 +1619,7 @@ func (ec *executionContext) _AuthorConnection_edges(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []database.AuthorEdge) graphql.Marshaler {
-			return ec.marshalNAuthorEdge2ᚕgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthorEdgeᚄ(ctx, selections, v)
+			return ec.marshalNAuthorEdge2ᚕgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthorEdgeᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1652,7 +1652,7 @@ func (ec *executionContext) _AuthorConnection_pageInfo(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v database.PageInfo) graphql.Marshaler {
-			return ec.marshalNPageInfo2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPageInfo(ctx, selections, v)
+			return ec.marshalNPageInfo2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPageInfo(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1709,7 +1709,7 @@ func (ec *executionContext) _AuthorEdge_node(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.Author) graphql.Marshaler {
-			return ec.marshalNAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthor(ctx, selections, v)
+			return ec.marshalNAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthor(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1934,7 +1934,7 @@ func (ec *executionContext) _DynastyStats_dynasty(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.Dynasty) graphql.Marshaler {
-			return ec.marshalNDynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐDynasty(ctx, selections, v)
+			return ec.marshalNDynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐDynasty(ctx, selections, v)
 		},
 		true,
 		true,
@@ -2159,7 +2159,7 @@ func (ec *executionContext) _Poem_author(ctx context.Context, field graphql.Coll
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.Author) graphql.Marshaler {
-			return ec.marshalOAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthor(ctx, selections, v)
+			return ec.marshalOAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthor(ctx, selections, v)
 		},
 		true,
 		false,
@@ -2192,7 +2192,7 @@ func (ec *executionContext) _Poem_dynasty(ctx context.Context, field graphql.Col
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.Dynasty) graphql.Marshaler {
-			return ec.marshalODynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐDynasty(ctx, selections, v)
+			return ec.marshalODynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐDynasty(ctx, selections, v)
 		},
 		true,
 		false,
@@ -2225,7 +2225,7 @@ func (ec *executionContext) _Poem_type(ctx context.Context, field graphql.Collec
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.PoetryType) graphql.Marshaler {
-			return ec.marshalOPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoetryType(ctx, selections, v)
+			return ec.marshalOPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoetryType(ctx, selections, v)
 		},
 		true,
 		false,
@@ -2258,7 +2258,7 @@ func (ec *executionContext) _PoemConnection_edges(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []database.PoemEdge) graphql.Marshaler {
-			return ec.marshalNPoemEdge2ᚕgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoemEdgeᚄ(ctx, selections, v)
+			return ec.marshalNPoemEdge2ᚕgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoemEdgeᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -2291,7 +2291,7 @@ func (ec *executionContext) _PoemConnection_pageInfo(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v database.PageInfo) graphql.Marshaler {
-			return ec.marshalNPageInfo2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPageInfo(ctx, selections, v)
+			return ec.marshalNPageInfo2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPageInfo(ctx, selections, v)
 		},
 		true,
 		true,
@@ -2348,7 +2348,7 @@ func (ec *executionContext) _PoemEdge_node(ctx context.Context, field graphql.Co
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v database.Poem) graphql.Marshaler {
-			return ec.marshalNPoem2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoem(ctx, selections, v)
+			return ec.marshalNPoem2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoem(ctx, selections, v)
 		},
 		true,
 		true,
@@ -2574,7 +2574,7 @@ func (ec *executionContext) _Query_poem(ctx context.Context, field graphql.Colle
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.Poem) graphql.Marshaler {
-			return ec.marshalOPoem2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoem(ctx, selections, v)
+			return ec.marshalOPoem2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoem(ctx, selections, v)
 		},
 		true,
 		false,
@@ -2619,7 +2619,7 @@ func (ec *executionContext) _Query_poems(ctx context.Context, field graphql.Coll
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.PoemConnection) graphql.Marshaler {
-			return ec.marshalNPoemConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoemConnection(ctx, selections, v)
+			return ec.marshalNPoemConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoemConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -2664,7 +2664,7 @@ func (ec *executionContext) _Query_searchPoems(ctx context.Context, field graphq
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.PoemConnection) graphql.Marshaler {
-			return ec.marshalNPoemConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoemConnection(ctx, selections, v)
+			return ec.marshalNPoemConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoemConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -2709,7 +2709,7 @@ func (ec *executionContext) _Query_randomPoem(ctx context.Context, field graphql
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.Poem) graphql.Marshaler {
-			return ec.marshalOPoem2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoem(ctx, selections, v)
+			return ec.marshalOPoem2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoem(ctx, selections, v)
 		},
 		true,
 		false,
@@ -2754,7 +2754,7 @@ func (ec *executionContext) _Query_author(ctx context.Context, field graphql.Col
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.Author) graphql.Marshaler {
-			return ec.marshalOAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthor(ctx, selections, v)
+			return ec.marshalOAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthor(ctx, selections, v)
 		},
 		true,
 		false,
@@ -2799,7 +2799,7 @@ func (ec *executionContext) _Query_authors(ctx context.Context, field graphql.Co
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.AuthorConnection) graphql.Marshaler {
-			return ec.marshalNAuthorConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthorConnection(ctx, selections, v)
+			return ec.marshalNAuthorConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthorConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -2844,7 +2844,7 @@ func (ec *executionContext) _Query_dynasties(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*database.Dynasty) graphql.Marshaler {
-			return ec.marshalNDynasty2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐDynastyᚄ(ctx, selections, v)
+			return ec.marshalNDynasty2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐDynastyᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -2889,7 +2889,7 @@ func (ec *executionContext) _Query_poemTypes(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*database.PoetryType) graphql.Marshaler {
-			return ec.marshalNPoetryType2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoetryTypeᚄ(ctx, selections, v)
+			return ec.marshalNPoetryType2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoetryTypeᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -2934,7 +2934,7 @@ func (ec *executionContext) _Query_statistics(ctx context.Context, field graphql
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.Statistics) graphql.Marshaler {
-			return ec.marshalNStatistics2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐStatistics(ctx, selections, v)
+			return ec.marshalNStatistics2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐStatistics(ctx, selections, v)
 		},
 		true,
 		true,
@@ -3128,7 +3128,7 @@ func (ec *executionContext) _Statistics_poemsByDynasty(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*model.DynastyStats) graphql.Marshaler {
-			return ec.marshalNDynastyStats2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐDynastyStatsᚄ(ctx, selections, v)
+			return ec.marshalNDynastyStats2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐDynastyStatsᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -3161,7 +3161,7 @@ func (ec *executionContext) _Statistics_poemsByType(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*model.TypeStats) graphql.Marshaler {
-			return ec.marshalNTypeStats2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐTypeStatsᚄ(ctx, selections, v)
+			return ec.marshalNTypeStats2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐTypeStatsᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -3194,7 +3194,7 @@ func (ec *executionContext) _TypeStats_type(ctx context.Context, field graphql.C
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *database.PoetryType) graphql.Marshaler {
-			return ec.marshalNPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoetryType(ctx, selections, v)
+			return ec.marshalNPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoetryType(ctx, selections, v)
 		},
 		true,
 		true,
@@ -5921,11 +5921,11 @@ func (ec *executionContext) ___Type(ctx context.Context, sel ast.SelectionSet, o
 
 // region    ***************************** type.gotpl *****************************
 
-func (ec *executionContext) marshalNAuthor2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthor(ctx context.Context, sel ast.SelectionSet, v database.Author) graphql.Marshaler {
+func (ec *executionContext) marshalNAuthor2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthor(ctx context.Context, sel ast.SelectionSet, v database.Author) graphql.Marshaler {
 	return ec._Author(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthor(ctx context.Context, sel ast.SelectionSet, v *database.Author) graphql.Marshaler {
+func (ec *executionContext) marshalNAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthor(ctx context.Context, sel ast.SelectionSet, v *database.Author) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -5935,11 +5935,11 @@ func (ec *executionContext) marshalNAuthor2ᚖgithubᚗcomᚋericismyeldestson�
 	return ec._Author(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNAuthorConnection2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthorConnection(ctx context.Context, sel ast.SelectionSet, v database.AuthorConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNAuthorConnection2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthorConnection(ctx context.Context, sel ast.SelectionSet, v database.AuthorConnection) graphql.Marshaler {
 	return ec._AuthorConnection(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNAuthorConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthorConnection(ctx context.Context, sel ast.SelectionSet, v *database.AuthorConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNAuthorConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthorConnection(ctx context.Context, sel ast.SelectionSet, v *database.AuthorConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -5949,15 +5949,15 @@ func (ec *executionContext) marshalNAuthorConnection2ᚖgithubᚗcomᚋericismye
 	return ec._AuthorConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNAuthorEdge2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthorEdge(ctx context.Context, sel ast.SelectionSet, v database.AuthorEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNAuthorEdge2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthorEdge(ctx context.Context, sel ast.SelectionSet, v database.AuthorEdge) graphql.Marshaler {
 	return ec._AuthorEdge(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNAuthorEdge2ᚕgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthorEdgeᚄ(ctx context.Context, sel ast.SelectionSet, v []database.AuthorEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNAuthorEdge2ᚕgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthorEdgeᚄ(ctx context.Context, sel ast.SelectionSet, v []database.AuthorEdge) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNAuthorEdge2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthorEdge(ctx, sel, v[i])
+		return ec.marshalNAuthorEdge2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthorEdge(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -5985,11 +5985,11 @@ func (ec *executionContext) marshalNBoolean2bool(ctx context.Context, sel ast.Se
 	return res
 }
 
-func (ec *executionContext) marshalNDynasty2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐDynastyᚄ(ctx context.Context, sel ast.SelectionSet, v []*database.Dynasty) graphql.Marshaler {
+func (ec *executionContext) marshalNDynasty2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐDynastyᚄ(ctx context.Context, sel ast.SelectionSet, v []*database.Dynasty) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNDynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐDynasty(ctx, sel, v[i])
+		return ec.marshalNDynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐDynasty(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -6001,7 +6001,7 @@ func (ec *executionContext) marshalNDynasty2ᚕᚖgithubᚗcomᚋericismyeldests
 	return ret
 }
 
-func (ec *executionContext) marshalNDynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐDynasty(ctx context.Context, sel ast.SelectionSet, v *database.Dynasty) graphql.Marshaler {
+func (ec *executionContext) marshalNDynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐDynasty(ctx context.Context, sel ast.SelectionSet, v *database.Dynasty) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -6011,11 +6011,11 @@ func (ec *executionContext) marshalNDynasty2ᚖgithubᚗcomᚋericismyeldestson�
 	return ec._Dynasty(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNDynastyStats2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐDynastyStatsᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.DynastyStats) graphql.Marshaler {
+func (ec *executionContext) marshalNDynastyStats2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐDynastyStatsᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.DynastyStats) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNDynastyStats2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐDynastyStats(ctx, sel, v[i])
+		return ec.marshalNDynastyStats2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐDynastyStats(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -6027,7 +6027,7 @@ func (ec *executionContext) marshalNDynastyStats2ᚕᚖgithubᚗcomᚋericismyel
 	return ret
 }
 
-func (ec *executionContext) marshalNDynastyStats2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐDynastyStats(ctx context.Context, sel ast.SelectionSet, v *model.DynastyStats) graphql.Marshaler {
+func (ec *executionContext) marshalNDynastyStats2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐDynastyStats(ctx context.Context, sel ast.SelectionSet, v *model.DynastyStats) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -6085,19 +6085,19 @@ func (ec *executionContext) marshalNInt2int(ctx context.Context, sel ast.Selecti
 	return res
 }
 
-func (ec *executionContext) marshalNPageInfo2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPageInfo(ctx context.Context, sel ast.SelectionSet, v database.PageInfo) graphql.Marshaler {
+func (ec *executionContext) marshalNPageInfo2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPageInfo(ctx context.Context, sel ast.SelectionSet, v database.PageInfo) graphql.Marshaler {
 	return ec._PageInfo(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNPoem2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoem(ctx context.Context, sel ast.SelectionSet, v database.Poem) graphql.Marshaler {
+func (ec *executionContext) marshalNPoem2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoem(ctx context.Context, sel ast.SelectionSet, v database.Poem) graphql.Marshaler {
 	return ec._Poem(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNPoemConnection2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoemConnection(ctx context.Context, sel ast.SelectionSet, v database.PoemConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNPoemConnection2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoemConnection(ctx context.Context, sel ast.SelectionSet, v database.PoemConnection) graphql.Marshaler {
 	return ec._PoemConnection(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNPoemConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoemConnection(ctx context.Context, sel ast.SelectionSet, v *database.PoemConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNPoemConnection2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoemConnection(ctx context.Context, sel ast.SelectionSet, v *database.PoemConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -6107,15 +6107,15 @@ func (ec *executionContext) marshalNPoemConnection2ᚖgithubᚗcomᚋericismyeld
 	return ec._PoemConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNPoemEdge2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoemEdge(ctx context.Context, sel ast.SelectionSet, v database.PoemEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNPoemEdge2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoemEdge(ctx context.Context, sel ast.SelectionSet, v database.PoemEdge) graphql.Marshaler {
 	return ec._PoemEdge(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNPoemEdge2ᚕgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoemEdgeᚄ(ctx context.Context, sel ast.SelectionSet, v []database.PoemEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNPoemEdge2ᚕgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoemEdgeᚄ(ctx context.Context, sel ast.SelectionSet, v []database.PoemEdge) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNPoemEdge2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoemEdge(ctx, sel, v[i])
+		return ec.marshalNPoemEdge2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoemEdge(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -6127,11 +6127,11 @@ func (ec *executionContext) marshalNPoemEdge2ᚕgithubᚗcomᚋericismyeldestson
 	return ret
 }
 
-func (ec *executionContext) marshalNPoetryType2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoetryTypeᚄ(ctx context.Context, sel ast.SelectionSet, v []*database.PoetryType) graphql.Marshaler {
+func (ec *executionContext) marshalNPoetryType2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoetryTypeᚄ(ctx context.Context, sel ast.SelectionSet, v []*database.PoetryType) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoetryType(ctx, sel, v[i])
+		return ec.marshalNPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoetryType(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -6143,7 +6143,7 @@ func (ec *executionContext) marshalNPoetryType2ᚕᚖgithubᚗcomᚋericismyelde
 	return ret
 }
 
-func (ec *executionContext) marshalNPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoetryType(ctx context.Context, sel ast.SelectionSet, v *database.PoetryType) graphql.Marshaler {
+func (ec *executionContext) marshalNPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoetryType(ctx context.Context, sel ast.SelectionSet, v *database.PoetryType) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -6153,11 +6153,11 @@ func (ec *executionContext) marshalNPoetryType2ᚖgithubᚗcomᚋericismyeldests
 	return ec._PoetryType(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNStatistics2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐStatistics(ctx context.Context, sel ast.SelectionSet, v database.Statistics) graphql.Marshaler {
+func (ec *executionContext) marshalNStatistics2githubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐStatistics(ctx context.Context, sel ast.SelectionSet, v database.Statistics) graphql.Marshaler {
 	return ec._Statistics(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNStatistics2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐStatistics(ctx context.Context, sel ast.SelectionSet, v *database.Statistics) graphql.Marshaler {
+func (ec *executionContext) marshalNStatistics2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐStatistics(ctx context.Context, sel ast.SelectionSet, v *database.Statistics) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -6212,11 +6212,11 @@ func (ec *executionContext) marshalNString2ᚕstringᚄ(ctx context.Context, sel
 	return ret
 }
 
-func (ec *executionContext) marshalNTypeStats2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐTypeStatsᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.TypeStats) graphql.Marshaler {
+func (ec *executionContext) marshalNTypeStats2ᚕᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐTypeStatsᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.TypeStats) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNTypeStats2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐTypeStats(ctx, sel, v[i])
+		return ec.marshalNTypeStats2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐTypeStats(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -6228,7 +6228,7 @@ func (ec *executionContext) marshalNTypeStats2ᚕᚖgithubᚗcomᚋericismyeldes
 	return ret
 }
 
-func (ec *executionContext) marshalNTypeStats2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐTypeStats(ctx context.Context, sel ast.SelectionSet, v *model.TypeStats) graphql.Marshaler {
+func (ec *executionContext) marshalNTypeStats2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐTypeStats(ctx context.Context, sel ast.SelectionSet, v *model.TypeStats) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -6378,7 +6378,7 @@ func (ec *executionContext) marshalN__TypeKind2string(ctx context.Context, sel a
 	return res
 }
 
-func (ec *executionContext) marshalOAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐAuthor(ctx context.Context, sel ast.SelectionSet, v *database.Author) graphql.Marshaler {
+func (ec *executionContext) marshalOAuthor2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐAuthor(ctx context.Context, sel ast.SelectionSet, v *database.Author) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
@@ -6415,7 +6415,7 @@ func (ec *executionContext) marshalOBoolean2ᚖbool(ctx context.Context, sel ast
 	return res
 }
 
-func (ec *executionContext) marshalODynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐDynasty(ctx context.Context, sel ast.SelectionSet, v *database.Dynasty) graphql.Marshaler {
+func (ec *executionContext) marshalODynasty2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐDynasty(ctx context.Context, sel ast.SelectionSet, v *database.Dynasty) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
@@ -6458,7 +6458,7 @@ func (ec *executionContext) marshalOInt2ᚖint(ctx context.Context, sel ast.Sele
 	return res
 }
 
-func (ec *executionContext) unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx context.Context, v any) (*database.Lang, error) {
+func (ec *executionContext) unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx context.Context, v any) (*database.Lang, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -6467,28 +6467,28 @@ func (ec *executionContext) unmarshalOLang2ᚖgithubᚗcomᚋericismyeldestson�
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐLang(ctx context.Context, sel ast.SelectionSet, v *database.Lang) graphql.Marshaler {
+func (ec *executionContext) marshalOLang2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐLang(ctx context.Context, sel ast.SelectionSet, v *database.Lang) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return v
 }
 
-func (ec *executionContext) marshalOPoem2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoem(ctx context.Context, sel ast.SelectionSet, v *database.Poem) graphql.Marshaler {
+func (ec *executionContext) marshalOPoem2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoem(ctx context.Context, sel ast.SelectionSet, v *database.Poem) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._Poem(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋdatabaseᚐPoetryType(ctx context.Context, sel ast.SelectionSet, v *database.PoetryType) graphql.Marshaler {
+func (ec *executionContext) marshalOPoetryType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋdatabaseᚐPoetryType(ctx context.Context, sel ast.SelectionSet, v *database.PoetryType) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._PoetryType(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOSearchType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐSearchType(ctx context.Context, v any) (*model.SearchType, error) {
+func (ec *executionContext) unmarshalOSearchType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐSearchType(ctx context.Context, v any) (*model.SearchType, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -6497,7 +6497,7 @@ func (ec *executionContext) unmarshalOSearchType2ᚖgithubᚗcomᚋericismyeldes
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOSearchType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑapiᚋinternalᚋgraphᚋmodelᚐSearchType(ctx context.Context, sel ast.SelectionSet, v *model.SearchType) graphql.Marshaler {
+func (ec *executionContext) marshalOSearchType2ᚖgithubᚗcomᚋericismyeldestsonᚋchineseᚑpoetryᚑserviceᚋv2ᚋinternalᚋgraphᚋmodelᚐSearchType(ctx context.Context, sel ast.SelectionSet, v *model.SearchType) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}

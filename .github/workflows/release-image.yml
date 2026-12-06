@@ -1,9 +1,6 @@
 name: Release Image
 
 on:
-  push:
-    tags:
-      - "v*"
   workflow_call:
     inputs:
       release_tag:
@@ -12,6 +9,10 @@ on:
         type: string
       release_sha:
         description: Exact source commit to build
+        required: true
+        type: string
+      data_release_id:
+        description: Verified immutable data Release ID from the calling job
         required: true
         type: string
 
@@ -28,8 +29,10 @@ concurrency:
 
 jobs:
   verify:
-    if: inputs.release_tag != '' || !endsWith(github.ref_name, '.0')
+    if: github.repository_id == '1362108702'
     runs-on: ubuntu-latest
+    outputs:
+      data_tag: ${{ steps.data.outputs.tag }}
     permissions:
       contents: read
     steps:
@@ -40,14 +43,14 @@ jobs:
           ref: ${{ inputs.release_sha || github.sha }}
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.25.13
+          go-version: 1.26.11
           cache: true
       - name: Run release tests with race detection
         run: go test -race -tags sqlite_fts5 ./...
       - name: Run static analysis
         run: go vet -tags sqlite_fts5 ./...
       - name: Scan reachable Go vulnerabilities
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 -tags sqlite_fts5 ./...
       - name: Verify data and startup contracts
         run: |
           sh scripts/verify-data-contract.sh --contract-only
@@ -55,23 +58,29 @@ jobs:
           sh scripts/verify-container-dependency-policy.sh
           sh scripts/verify-license-contract.sh
       - name: Verify the exact published data release and every required asset
+        id: data
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
           RELEASE_SHA: ${{ inputs.release_sha || github.sha }}
+          DATA_RELEASE_ID: ${{ inputs.data_release_id }}
         run: |
-          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Image releases require a stable vMAJOR.MINOR.PATCH tag" >&2
-            exit 1
-          fi
-          VERSION=${RELEASE_TAG#v}
-          DATA_TAG=v${VERSION%.*}.0
-          grep -Fq "DATA_RELEASE_VERSION=${DATA_TAG}" Dockerfile
+          set -euo pipefail
+          [[ $RELEASE_TAG == v2.0.0 && $GITHUB_REF == "refs/tags/$RELEASE_TAG" ]]
+          [[ $DATA_RELEASE_ID =~ ^[1-9][0-9]*$ && $RELEASE_SHA == "$GITHUB_SHA" ]]
+          DATA_TAG=$(jq -er '.distribution.data_release_tag' data/source-manifest.json)
+          [[ $DATA_TAG == "$RELEASE_TAG" ]]
+          jq -e --arg repo "https://github.com/${GITHUB_REPOSITORY}.git" \
+            --argjson id "$GITHUB_REPOSITORY_ID" '
+              .pipeline.repository == $repo and .distribution.repository_id == $id
+            ' data/source-manifest.json >/dev/null
+          grep -Fxq "    DATA_RELEASE_VERSION=${DATA_TAG}" Dockerfile
           grep -Fq "DATA_RELEASE_VERSION: \${DATA_RELEASE_VERSION:-${DATA_TAG}}" docker-compose.yml
 
-          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${DATA_TAG}" > data-release.json
-          jq -e --arg tag "$DATA_TAG" '
-            .tag_name == $tag and .draft == false and .prerelease == false
+          gh api "repos/${GITHUB_REPOSITORY}/releases/${DATA_RELEASE_ID}" > data-release.json
+          jq -e --arg tag "$DATA_TAG" --argjson id "$DATA_RELEASE_ID" '
+            .id == $id and .tag_name == $tag and
+            .draft == false and .prerelease == false and .immutable == true
           ' data-release.json >/dev/null
           expected='NOTICE checksums.txt chinese-poetry-MIT.txt data-source-manifest.json hanconv-MIT.txt opencc-dictionaries-Apache-2.0.txt opencc-dictionaries.SHA256 poetry.db.gz poetry.db.source-report.json'
           actual=$(jq -r '.assets[] | select(.size > 0) | .name' data-release.json | LC_ALL=C sort | tr '\n' ' ' | sed 's/ $//')
@@ -82,14 +91,16 @@ jobs:
 
           mkdir data-release
           for asset in $expected; do
-            gh release download "$DATA_TAG" --dir data-release --pattern "$asset"
+            gh release download "$DATA_TAG" --repo "$GITHUB_REPOSITORY" --dir data-release --pattern "$asset"
           done
+          sh scripts/verify-release-assets.sh data-release data-release.json
           (
             cd data-release
             awk '$2 != "poetry.db" { print }' checksums.txt | sha256sum -c -
             gzip -dc poetry.db.gz > poetry.db
             sha256sum -c <(awk '$2 == "poetry.db" { print }' checksums.txt)
           )
+          [[ $(wc -c <data-release/poetry.db) -eq $(jq -er '.distribution.raw_database_bytes' data/source-manifest.json) ]]
           EXPECTED_RELEASE_TAG="$DATA_TAG" sh scripts/verify-data-contract.sh \
             --database data-release/poetry.db \
             --source-report data-release/poetry.db.source-report.json \
@@ -105,9 +116,9 @@ jobs:
             echo "Image source is not descended from its data-release source" >&2
             exit 1
           }
+          echo "tag=$DATA_TAG" >>"$GITHUB_OUTPUT"
 
   publish:
-    if: inputs.release_tag != '' || !endsWith(github.ref_name, '.0')
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -209,7 +220,7 @@ jobs:
             --arg release_tag "$RELEASE_TAG" \
             --arg image "$IMAGE" '
             .labels["org.opencontainers.image.source"] ==
-              "https://github.com/ericismyeldestson/chinese-poetry-api" and
+              "https://github.com/ericismyeldestson/chinese-poetry-service" and
             .labels["org.opencontainers.image.revision"] == $revision and
             .labels["org.opencontainers.image.licenses"] == "GPL-3.0-only" and
             .labels["org.opencontainers.image.version"] == $version and
@@ -277,13 +288,62 @@ jobs:
           IMAGE_DIGEST: ${{ steps.subject.outputs.digest }}
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
           RELEASE_SHA: ${{ inputs.release_sha || github.sha }}
+          DATA_TAG: ${{ needs.verify.outputs.data_tag }}
         run: |
           VERSION=${RELEASE_TAG#v}
-          DATA_TAG=v${VERSION%.*}.0
           scripts/verify-published-image.sh \
             "${REGISTRY}/${IMAGE_NAME}@${IMAGE_DIGEST}" \
             "$RELEASE_SHA" "$VERSION" "$DATA_TAG" \
             "${RUNNER_TEMP}/published-image-evidence"
+      - name: Smoke test the digest-pinned candidate on both architectures
+        timeout-minutes: 35
+        env:
+          IMAGE_DIGEST: ${{ steps.subject.outputs.digest }}
+        run: |
+          set -euo pipefail
+          volume=
+          container=
+          cleanup() {
+            if [[ -n $container ]]; then
+              docker logs --tail 30 "$container" || true
+              docker rm -f "$container" >/dev/null || true
+            fi
+            if [[ -n $volume ]]; then docker volume rm "$volume" >/dev/null || true; fi
+          }
+          trap cleanup EXIT
+          for arch in amd64 arm64; do
+            volume=$(docker volume create)
+            container=$(docker run -d --platform "linux/$arch" \
+              --read-only --cap-drop ALL --security-opt no-new-privileges \
+              --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777 \
+              -p 127.0.0.1::1279 -v "$volume:/app/data" \
+              "${REGISTRY}/${IMAGE_NAME}@${IMAGE_DIGEST}")
+            address=$(docker port "$container" 1279/tcp)
+            healthy=false
+            for ((attempt = 1; attempt <= 360; attempt++)); do
+              if curl --fail --silent --max-time 2 "http://$address/api/v1/health" >/dev/null; then
+                healthy=true
+                break
+              fi
+              [[ $(docker inspect --format '{{.State.Running}}' "$container") == true ]] || break
+              sleep 2
+            done
+            [[ $healthy == true ]]
+            curl --fail --silent --show-error --max-time 15 \
+              "http://$address/api/v1/poems?page_size=1" |
+              jq -e '.pagination.total == 372239 and (.data | length) == 1' >/dev/null
+            curl --fail --silent --show-error --max-time 15 \
+              -H 'Content-Type: application/json' \
+              --data '{"query":"{ poems(lang: ZH_HANT, pageSize: 1) { totalCount edges { node { title } } } }"}' \
+              "http://$address/graphql" |
+              jq -e '(.errors | length) == 0 and .data.poems.totalCount == 372239 and
+                (.data.poems.edges | length) == 1' >/dev/null
+            docker rm -f "$container" >/dev/null
+            container=
+            docker volume rm "$volume" >/dev/null
+            volume=
+            echo "linux/$arch cold startup, REST and GraphQL passed"
+          done
       - name: Attest build provenance
         uses: actions/attest-build-provenance@8beda2b7ed98355c0e97c0a63bec38ae472e66c4 # v4
         with:

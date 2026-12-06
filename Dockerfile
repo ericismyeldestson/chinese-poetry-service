@@ -2,12 +2,12 @@
 # reviewed minimum versions within those stable Alpine branches: Alpine replaces
 # superseded package revisions in-place, while the resolved versions remain
 # captured by the release SBOM and provenance.
-FROM golang:1.25.13-alpine3.23@sha256:4ce6af6747b07e99ca3a57eadb77565787390a41b0039dcc8e09ec4c57cfa125 AS builder
+FROM golang:1.26.11-alpine3.23@sha256:23f198931d4bd83b4f5a613bd75656257ae8bf832dcbc2db80e1050b5219ca2a AS builder
 
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
 ARG VCS_REF=unknown
 
-LABEL org.opencontainers.image.source="https://github.com/ericismyeldestson/chinese-poetry-api" \
+LABEL org.opencontainers.image.source="https://github.com/ericismyeldestson/chinese-poetry-service" \
       org.opencontainers.image.licenses="GPL-3.0-only" \
       org.opencontainers.image.revision="$VCS_REF"
 
@@ -42,7 +42,7 @@ FROM alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6ee
 
 ARG VCS_REF=unknown
 
-LABEL org.opencontainers.image.source="https://github.com/ericismyeldestson/chinese-poetry-api" \
+LABEL org.opencontainers.image.source="https://github.com/ericismyeldestson/chinese-poetry-service" \
       org.opencontainers.image.licenses="GPL-3.0-only" \
       org.opencontainers.image.revision="$VCS_REF"
 
@@ -78,7 +78,7 @@ ENV PORT=1279 \
     RATE_LIMIT_ENABLED=true \
     RATE_LIMIT_RPS=10 \
     RATE_LIMIT_BURST=20 \
-    DATA_RELEASE_VERSION=v1.1.0
+    DATA_RELEASE_VERSION=v2.0.0
 
 EXPOSE 1279
 

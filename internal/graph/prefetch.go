@@ -3,7 +3,7 @@ package graph
 import (
 	"context"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
 )
 
 // prefetchPoemRelationCounts collapses the count resolvers reachable from a

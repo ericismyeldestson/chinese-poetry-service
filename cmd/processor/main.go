@@ -11,10 +11,10 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/loader"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/logger"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/processor"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/loader"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/logger"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/processor"
 )
 
 var (

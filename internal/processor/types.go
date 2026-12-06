@@ -1,7 +1,7 @@
 package processor
 
 import (
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/loader"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/loader"
 )
 
 // PoemWork is a source record sent to a worker. SourceOrdinal records loading
