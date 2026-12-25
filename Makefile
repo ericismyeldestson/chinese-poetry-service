@@ -358,6 +358,7 @@ release:  ## Create and push version tag
 			exit 1; \
 		fi; \
 	fi; \
+	bash scripts/verify-release-settings.sh --before-tag; \
 	if git config user.signingkey >/dev/null 2>&1 && command -v gpg >/dev/null 2>&1; then \
 		echo "$(BLUE)Creating GPG signed tag $$VERSION...$(NC)"; \
 		if git tag -s $$VERSION -m "Release $$VERSION" 2>/dev/null; then \

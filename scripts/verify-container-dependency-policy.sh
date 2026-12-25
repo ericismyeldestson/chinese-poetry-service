@@ -38,8 +38,8 @@ if ! awk '
         if (total == 1) {
             if (fields != 4 || toupper(part[1]) != "FROM" ||
                 toupper(part[3]) != "AS" || part[4] != "builder" ||
-                !valid_reference(part[2], "golang:1.26.11-alpine3.23",
-                    "23f198931d4bd83b4f5a613bd75656257ae8bf832dcbc2db80e1050b5219ca2a")) {
+                !valid_reference(part[2], "golang:1.26.12-alpine3.24",
+                    "331a6c8bb44067c328e5bf9b1dece056b1583432ece8f14fd160166c12fc98ef")) {
                 print "Builder base image contract failed"
                 invalid = 1
             }

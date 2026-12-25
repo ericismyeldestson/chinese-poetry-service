@@ -41,3 +41,24 @@ scanning, database integrity checks, provenance checks, reproducible-identity
 tests, atomic-startup regression tests, container policy checks, and a manual
 review of known data-quality exceptions. A successful build is not evidence
 that poetry text is authoritative.
+
+Run `bash scripts/verify-release-settings.sh --before-tag` for a read-only
+check. It uses the maintainer's GitHub CLI login to verify the repository ID,
+the standalone main SHA and the [immutable release setting](https://docs.github.com/en/rest/repos/repos#check-if-immutable-releases-are-enabled-for-a-repository).
+The only push URL for `origin` must point to the standalone repository. Once a
+release is approved, `make release` repeats the check before creating and
+pushing the tag.
+
+For a new or resumed draft, Release Data needs the Actions secret
+`RELEASE_SETTINGS_READ_TOKEN` scoped to this repository with **Administration
+read**. Use a short-lived credential for the release window. Only the settings
+lookup uses that credential. The job token handles uploads and publication.
+The script requires an affirmative response before creating or repairing a
+draft and again immediately before publishing. It then checks the published
+release's immutable flag and all nine assets.
+
+On retry, a matching immutable release can be verified without writing to it.
+For a matching draft, every existing upload must match its expected size and
+digest. Only a [failed upload placeholder](https://docs.github.com/en/rest/releases/assets#upload-a-release-asset)
+with an expected name, unchanged ID, `starter` state, zero bytes and no digest
+can be removed and uploaded again. Any conflict stops recovery.

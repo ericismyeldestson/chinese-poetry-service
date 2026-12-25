@@ -26,7 +26,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.26.11
+          go-version: 1.26.12
           cache: true
 
       - name: Run golangci-lint
@@ -61,7 +61,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.26.11
+          go-version: 1.26.12
           cache: true
       - name: Generate coverage
         run: |
@@ -85,7 +85,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.26.11
+          go-version: 1.26.12
           cache: true
       - name: Scan reachable Go vulnerabilities
         run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 -tags sqlite_fts5 ./...
@@ -113,7 +113,7 @@ jobs:
       - name: Test data release recovery with local fixtures
         run: bash scripts/test-publish-data-release.sh
       - name: Lint release shell scripts
-        run: shellcheck scripts/publish-data-release.sh scripts/verify-release-assets.sh scripts/test-publish-data-release.sh scripts/startup.sh scripts/verify-container-dependency-policy.sh scripts/test-container-dependency-policy.sh scripts/test-ci-workflow-policy.sh scripts/test-ci-workflow-policy-regressions.sh scripts/test-required-checks.sh scripts/verify-data-contract.sh scripts/verify-license-contract.sh scripts/verify-oci-image.sh scripts/verify-published-image.sh scripts/test-startup.sh
+        run: shellcheck scripts/publish-data-release.sh scripts/verify-release-settings.sh scripts/verify-release-assets.sh scripts/test-publish-data-release.sh scripts/startup.sh scripts/verify-container-dependency-policy.sh scripts/test-container-dependency-policy.sh scripts/test-ci-workflow-policy.sh scripts/test-ci-workflow-policy-regressions.sh scripts/test-required-checks.sh scripts/verify-data-contract.sh scripts/verify-license-contract.sh scripts/verify-oci-image.sh scripts/verify-published-image.sh scripts/test-startup.sh
       - name: Validate Compose model
         run: docker compose config --quiet
 
@@ -144,7 +144,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.26.11
+          go-version: 1.26.12
           cache: true
       - name: Verify the pinned source contract
         run: sh scripts/verify-data-contract.sh --contract-only
@@ -383,7 +383,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version: 1.26.11
+          go-version: 1.26.12
           cache: true
       - name: Verify reachable dependency licenses and bundled notices
         run: sh scripts/verify-license-contract.sh
