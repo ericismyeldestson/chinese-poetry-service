@@ -17,8 +17,8 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph/generated"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph/generated"
 )
 
 // setupTestResolver 基于内存数据库创建测试用的 resolver。

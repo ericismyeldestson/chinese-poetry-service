@@ -11,7 +11,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/logger"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/logger"
 )
 
 // 本文件包含数据导入阶段使用的写操作。

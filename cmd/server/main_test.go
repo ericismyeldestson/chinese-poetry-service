@@ -11,8 +11,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/config"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/config"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph"
 )
 
 func TestNewHTTPServerAppliesTimeoutConfiguration(t *testing.T) {

@@ -78,7 +78,7 @@ cmp -s "$repo_root/licenses/opencc-dictionaries-Apache-2.0.txt" \
     "$dictionary_dir/LICENSE" ||
     die "the copied OpenCC dictionary license differs from the reachable module"
 cmp -s "$repo_root/NOTICE" \
-    "$bundle/github.com/ericismyeldestson/chinese-poetry-api/NOTICE" ||
+    "$bundle/github.com/ericismyeldestson/chinese-poetry-service/v2/NOTICE" ||
     die "the bundled project notice is stale"
 
 for source_module in \

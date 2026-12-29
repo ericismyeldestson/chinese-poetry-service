@@ -11,7 +11,7 @@ import (
 	"github.com/vektah/gqlparser/v2/parser"
 	"github.com/vektah/gqlparser/v2/validator"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph/generated"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph/generated"
 )
 
 func TestComplexityRootPricesPaginatedRows(t *testing.T) {

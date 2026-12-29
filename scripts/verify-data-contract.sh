@@ -70,7 +70,7 @@ integrity_check=$(jq -er '.quality_contract.integrity_check' "$contract")
 printf '%s\n' "$source_commit" | grep -Eq '^[0-9a-f]{40}$' || die "source commit must be a full SHA"
 [ "$source_repository" = "https://github.com/chinese-poetry/chinese-poetry.git" ] || die "unexpected data source repository"
 [ "$source_license" = "MIT" ] || die "unexpected data source license"
-[ "$pipeline_repository" = "https://github.com/ericismyeldestson/chinese-poetry-api.git" ] || die "unexpected pipeline repository"
+[ "$pipeline_repository" = "https://github.com/ericismyeldestson/chinese-poetry-service.git" ] || die "unexpected pipeline repository"
 [ "$schema_version" = "2" ] || die "this release pipeline requires schema version 2"
 if ! {
     [ "$expected_poems" -ge 1 ] &&

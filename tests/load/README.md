@@ -69,9 +69,9 @@ sudo apt-get install k6
 make build
 make run-server
 
-# 或使用 Docker
-docker run -d -p 127.0.0.1:1279:1279 -v poetry-data:/app/data \
-  ghcr.io/ericismyeldestson/chinese-poetry-api:1.1.3
+# 独立 v2.0.0 数据和镜像均发布后，也可使用 Docker
+docker run -d -p 127.0.0.1:1279:1279 -v poetry-v2-data:/app/data \
+  ghcr.io/ericismyeldestson/chinese-poetry-service:v2.0.0
 ```
 
 ### 2. 运行负载测试

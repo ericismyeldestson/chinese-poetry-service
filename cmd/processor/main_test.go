@@ -12,8 +12,8 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 	"github.com/stretchr/testify/require"
 
-	appdatabase "github.com/ericismyeldestson/chinese-poetry-api/internal/database"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/loader"
+	appdatabase "github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/loader"
 )
 
 func TestProcessUnifiedDatabaseProducesPortableSingleFile(t *testing.T) {

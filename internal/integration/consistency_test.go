@@ -18,11 +18,11 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/api/rest"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/config"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/graph/generated"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/api/rest"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/config"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph/generated"
 )
 
 // setupTestEnv 搭建同时包含 REST 与 GraphQL 的测试环境。

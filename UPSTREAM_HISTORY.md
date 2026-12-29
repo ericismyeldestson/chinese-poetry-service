@@ -1,5 +1,18 @@
 # Upstream history
 
+## Standalone successor (2026-09-09)
+
+`ericismyeldestson/chinese-poetry-service` (repository ID 1362108702, fork=false)
+was created as a new platform identity. Its initial bootstrap commit
+`d2e8956a6102e2dc757dcbedd9a0a1002cce1709` preserves legacy main
+`4ec5627567e7f664188f14872f348ec26b30e2be` as its parent and only quarantines
+the Dependabot configuration. Old PR/Actions/Release/GHCR identities were not
+transferred. Relative historical `#N` references retain their meaning in the
+legacy repository. The history below documents that legacy fork, not a fork
+relationship for this new repository.
+
+## Legacy fork
+
 This project began as a public fork of
 [`palemoky/chinese-poetry-api`](https://github.com/palemoky/chinese-poetry-api)
 on 2026-08-12 at `2026-08-12T15:52:23Z`.

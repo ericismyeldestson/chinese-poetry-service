@@ -3,10 +3,10 @@ package rest
 import (
 	"github.com/gin-gonic/gin"
 
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/api/middleware"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/api/rest/handler"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/config"
-	"github.com/ericismyeldestson/chinese-poetry-api/internal/database"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/api/middleware"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/api/rest/handler"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/config"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/database"
 )
 
 // SetupRouter 初始化 Gin 路由并注册全部接口。

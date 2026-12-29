@@ -2,15 +2,23 @@ Chinese Poetry API — Notices
 ================================
 
 Current project home:
-https://github.com/ericismyeldestson/chinese-poetry-api
+https://github.com/ericismyeldestson/chinese-poetry-service
 
 Software provenance
 -------------------
 
-This repository was forked on 2026-08-12 from
+The legacy repository was forked on 2026-08-12 from
 https://github.com/palemoky/chinese-poetry-api and retains the complete Git
 history. The fork began independent development from commit
 1a018967b24eba393a6ab0f8b51e7a28b3eff168.
+
+This standalone successor (GitHub repository ID 1362108702) was created on
+2026-09-09 from the verified history of
+https://github.com/ericismyeldestson/chinese-poetry-api (repository ID 1332200526).
+Historical v1.1.x releases, data assets, images and attestations retain their
+original identities and remain authoritative at the legacy repository.
+The Go module is github.com/ericismyeldestson/chinese-poetry-service/v2.
+The new module major does not itself change runtime API or canonical data IDs.
 
 The API program is distributed under GNU GPL version 3. The original license
 is retained in LICENSE. Distributors of modified source, binaries, or container
