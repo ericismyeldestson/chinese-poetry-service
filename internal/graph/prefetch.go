@@ -11,6 +11,11 @@ import (
 // size. Without this, requesting author/dynasty/type count fields under every
 // poem would issue one SQL query per object.
 func (r *Resolver) prefetchPoemRelationCounts(ctx context.Context, lang database.Lang, poems []database.Poem) error {
+	// Snapshot resolvers look up only fields actually requested by gqlgen.
+	// Writable repositories still batch SQL to avoid N+1 queries.
+	if r.Repo.WithLang(lang).HasPoemIndex() {
+		return nil
+	}
 	authorIDs := make(map[int64]struct{})
 	dynastyIDs := make(map[int64]struct{})
 	typeIDs := make(map[int64]struct{})

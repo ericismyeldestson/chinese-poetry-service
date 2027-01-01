@@ -4,6 +4,9 @@ package database
 
 // CountPoems 返回诗词总数。
 func (r *Repository) CountPoems() (int, error) {
+	if idx := r.index(); idx != nil {
+		return len(idx.ids), nil
+	}
 	var count int64
 	err := r.db.Table(r.poemsTable()).Count(&count).Error
 	return int(count), err
@@ -18,21 +21,33 @@ func (r *Repository) CountAuthors() (int, error) {
 
 // CountPoemsByAuthor 返回某位作者名下的作品数。
 func (r *Repository) CountPoemsByAuthor(authorID int64) (int, error) {
+	if idx := r.index(); idx != nil {
+		return len(idx.byAuthor[authorID]), nil
+	}
 	return r.countPoemsWhere("author_id = ?", authorID)
 }
 
 // CountPoemsByDynasty 返回某个朝代的作品数。
 func (r *Repository) CountPoemsByDynasty(dynastyID int64) (int, error) {
+	if idx := r.index(); idx != nil {
+		return len(idx.byDynasty[dynastyID]), nil
+	}
 	return r.countPoemsWhere("dynasty_id = ?", dynastyID)
 }
 
 // CountPoemsByType 返回某种体裁的作品数。
 func (r *Repository) CountPoemsByType(typeID int64) (int, error) {
+	if idx := r.index(); idx != nil {
+		return len(idx.byType[typeID]), nil
+	}
 	return r.countPoemsWhere("type_id = ?", typeID)
 }
 
 // CountAuthorsByDynasty 返回某朝代下至少有一首作品的作者数（去重）。
 func (r *Repository) CountAuthorsByDynasty(dynastyID int64) (int, error) {
+	if idx := r.index(); idx != nil {
+		return idx.authorsByDynasty[dynastyID], nil
+	}
 	var count int64
 	err := r.db.Table(r.poemsTable()).
 		Where("dynasty_id = ?", dynastyID).

@@ -29,8 +29,9 @@ type RepositoryInterface interface {
 
 // Repository 负责所有数据库操作。
 type Repository struct {
-	db   *DB
-	lang Lang // 决定使用哪套语言变体的表，留空表示默认（兼容旧模式）
+	db      *DB
+	indexes map[Lang]*poemIndex
+	lang    Lang // 决定使用哪套语言变体的表，留空表示默认（兼容旧模式）
 }
 
 // NewRepository 创建使用默认语言（简体）的仓储。
@@ -46,7 +47,7 @@ func NewRepositoryWithLang(db *DB, lang Lang) *Repository {
 // WithLang 返回一个切换了语言变体的新 Repository 实例，
 // 从而支持运行时切换语言且不影响原实例。
 func (r *Repository) WithLang(lang Lang) *Repository {
-	return &Repository{db: r.db, lang: lang}
+	return &Repository{db: r.db, lang: lang, indexes: r.indexes}
 }
 
 // 按本仓储的语言变体拼接表名

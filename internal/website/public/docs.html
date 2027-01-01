@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>诗泉 · 开发者文档</title>
+  <meta name="description" content="在诗泉使用 REST 与 GraphQL 查询中国古诗词。含参数、在线调用、示例代码与限流说明。">
+  <link rel="icon" href="/assets/seal.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><path d="M2 15h20M5 19h14M6 15a6 6 0 0 1 12 0M12 3v2m7 2 1-1M4 6l1 1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M16 5V3H4v13h1"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="m10 14 4-4m-5-1 4-4a4 4 0 0 1 6 6l-3 3m-1 1-4 4a4 4 0 0 1-6-6l3-3"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3q2 0 5 5l2 3q3 4 5 4h3m-3-3 3 3-3 3M3 18h3q2 0 3-2l1-1m4-6 1-1q1-2 3-2h3m-3-3 3 3-3 3"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></symbol>
+  <symbol id="cycle" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2V4m0 5h-5M20 12a8 8 0 0 1-14 5l-2-2v5m0-5h5"/></symbol>
+</svg>
+<header>
+  <div class="wrap mast">
+    <a class="logo" href="/"><img src="/assets/seal.png" alt="" width="44" height="44">诗泉</a>
+    <button class="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#menu-icon"/></svg></button>
+    <nav id="nav" aria-label="主导航">
+      <a href="/">首页</a><a href="/search">诗词库</a><a href="/authors">诗人</a><a href="/favorites">我的收藏</a>
+      <a class="dev" href="/docs"><svg aria-hidden="true"><use href="#code"/></svg>开发者文档</a>
+      <a class="git" href="https://github.com/ericismyeldestson/chinese-poetry-service" aria-label="GitHub 源代码" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 1a11 11 0 0 0-3.48 21.44c.56.1.76-.24.76-.53v-2.06c-3.07.67-3.72-1.3-3.72-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.68.08-.68 1.11.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.19 3.22.91.1-.71.38-1.19.7-1.46-2.45-.28-5.02-1.22-5.02-5.44 0-1.21.43-2.2 1.14-2.97-.11-.28-.49-1.41.11-2.93 0 0 .93-.3 3.03 1.13a10.53 10.53 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.52.23 2.65.12 2.93.71.77 1.13 1.76 1.13 2.97 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3.01c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap manual">
+  <aside>
+    <nav aria-label="文档目录">
+      <a href="#quick">快速开始</a><a href="#rest">REST 接口</a><a href="#graphql">GraphQL</a><a href="#limits">用量与错误</a><a href="#source">数据与版本</a>
+    </nav>
+  </aside>
+  <article>
+    <h1>开发者文档</h1>
+    <p>用一次请求读一首诗。公共只读接口无需密钥，支持简体和繁体，返回 UTF-8 编码的 JSON。</p>
+    <section id="quick">
+      <h2>快速开始</h2>
+      <p>选择请求和语言，复制示例到本机运行，或在此查看真实响应。</p>
+      <div class="demo">
+        <label>请求<select id="example"><option value="random">随机一首</option><option value="title">按标题查《静夜思》</option><option value="author">查找李白的作品</option><option value="graphql">GraphQL 列表</option></select></label>
+        <label>示例<select id="language"><option>cURL</option><option>JavaScript</option><option>Python</option></select></label>
+        <button class="solid" data-action="run">发送请求</button>
+      </div>
+      <div class="code"><div class="between"><span id="method"></span><button data-action="copy-code"><svg aria-hidden="true"><use href="#copy"/></svg>复制代码</button></div><pre id="snippet" tabindex="0"></pre></div>
+      <div id="response" hidden><div class="between"><strong id="http" role="status"></strong><button data-action="close">收起响应</button></div><pre id="payload" tabindex="0"></pre></div>
+    </section>
+    <section id="rest">
+      <h2>REST 接口</h2>
+      <p>在 <code>https://poetry.1919.site/api/v1</code> 后追加路径，使用 <code>GET</code>。文本默认为 <code>lang=zh-Hans</code>，繁体传 <code>lang=zh-Hant</code>，关键词请与所选字形一致。</p>
+      <dl>
+        <dt><a href="/api/v1/poems?page_size=3">/poems</a></dt><dd>诗词列表。可按 <code>author</code>、<code>dynasty</code>、<code>type</code> 筛选，也可使用对应的 <code>_id</code> 参数。重复体裁参数表示任选其一。作者同名时指定朝代或作者 ID。</dd>
+        <dt><a href="/api/v1/poems/search?q=静夜思&amp;type=title">/poems/search</a></dt><dd><code>q</code> 为关键词。<code>type</code> 取 <code>all</code>（默认）、<code>title</code>、<code>content</code> 或 <code>author</code>。作者可用 1 至 100 字，其余为 3 至 100 字。勿传百分号、下划线或反斜杠。</dd>
+        <dt><a href="/api/v1/poems/random">/poems/random</a></dt><dd>直接返回单首作品对象，支持列表筛选参数，不分页。单字检索 <code>char</code> 已停用。</dd>
+        <dt><a href="/api/v1/authors?page_size=3">/authors</a></dt><dd>按作品数排列的作者列表。单个作者用 <code>/authors/{id}</code>。</dd>
+        <dt><a href="/api/v1/dynasties">/dynasties</a> 和 <a href="/api/v1/types">/types</a></dt><dd>朝代和体裁，可追加 <code>/{id}</code> 获取详情。</dd>
+        <dt><a href="/api/v1/stats">/stats</a> 和 <a href="/api/v1/health">/health</a></dt><dd>语料统计和服务健康检查。</dd>
+      </dl>
+      <h3>分页与正文</h3>
+      <p>诗词列表、搜索和作者列表使用 <code>page</code>（1 至 1000）和 <code>page_size</code>（1 至 100），默认第一页、每页 20 条。结果在 <code>data</code> 数组，<code>pagination</code> 包含 <code>page</code>、<code>page_size</code>、<code>total</code>、<code>total_pages</code>。诗词的 <code>content</code> 为分段字符串数组，关联对象可能为空。</p>
+    </section>
+    <section id="graphql">
+      <h2>GraphQL</h2>
+      <p>向 <code>https://poetry.1919.site/graphql</code> 发送 <code>POST</code> 请求，设置 <code>Content-Type: application/json</code>。请求体包含 <code>query</code> 字符串和可选的 <code>variables</code> 对象。</p>
+      <pre tabindex="0">query Read($id: ID!) {
+  poem(id: $id, lang: ZH_HANS) {
+    title
+    author { name }
+    dynasty { name }
+    content
+  }
+}</pre>
+      <p>变量示例为 <code>{"id":"5632160728822256"}</code>。列表使用 <code>poems</code>、<code>searchPoems</code> 和 <code>authors</code>，通过 <code>edges { node { … } }</code> 读取记录，使用 <code>totalCount</code> 读取总数。繁体传 <code>ZH_HANT</code>。随机作品使用 <code>randomPoem</code>。</p>
+      <p>即使 HTTP 200 也应检查 <code>errors</code>。公网关闭内省和 Playground，完整字段见 <a href="https://github.com/ericismyeldestson/chinese-poetry-service/blob/main/internal/graph/schema.graphqls">GraphQL Schema</a>。</p>
+      <button class="text-action" data-action="example">试运行 GraphQL 示例 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </section>
+    <section id="limits">
+      <h2>用量与错误</h2>
+      <p>这是共享的轻量服务，建议串行调用并缓存查询结果。网关全站及每个 IP 均以每秒 5 次为常态上限。搜索和随机每个 IP 合计每秒 1 次，随机全站每秒 1 次。GraphQL 每个 IP 每分钟 6 次，全站每分钟 10 次，请求体上限 32 KiB，复杂度上限 100。</p>
+      <p>参数无效返回 400，找不到对象返回 404，作者重名返回 409，已停用的单字检索返回 410。遇到 429 请按 <code>Retry-After</code> 等待，未提供时至少等 10 秒再试。持续批量使用请自行部署。</p>
+    </section>
+    <section id="source">
+      <h2>数据与版本</h2>
+      <p>网站基于 <a href="https://github.com/ericismyeldestson/chinese-poetry-service/releases/tag/v2.0.0">v2.0.0 数据发布</a>。REST 路径继续使用 <code>/api/v1</code>。浏览器访问根路径可阅读诗词，程序通过 <code>Accept: application/json</code> 获取接口索引。</p>
+    </section>
+  </article>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><strong>诗泉</strong> 中国古诗词服务</div>
+    <div><a href="/docs">开发者文档</a><a href="/api/v1/health">服务健康检查</a><a href="https://github.com/ericismyeldestson/chinese-poetry-service/blob/main/NOTICE">数据来源与许可</a></div>
+  </div>
+  <p class="wrap note">语料来自公开汇编，含异文及简繁转换结果。研究或出版引用前，请核对原典。</p>
+</footer>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

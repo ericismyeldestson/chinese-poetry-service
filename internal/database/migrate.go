@@ -17,6 +17,7 @@ import (
 // DB 是对 gorm.DB 连接的封装。
 type DB struct {
 	*gorm.DB
+	immutable bool
 }
 
 // Open 打开 SQLite 数据库连接。
@@ -39,7 +40,12 @@ func OpenReadOnly(path string, maxOpenConns, maxIdleConns int) (*DB, error) {
 	if err != nil {
 		return nil, err
 	}
-	return openDSN(dsn, maxOpenConns, maxIdleConns)
+	db, err := openDSN(dsn, maxOpenConns, maxIdleConns)
+	if err != nil {
+		return nil, err
+	}
+	db.immutable = true
+	return db, nil
 }
 
 func sqliteFileDSN(path string, readOnly bool) (string, error) {
@@ -103,12 +109,12 @@ func openDSN(dsn string, maxOpenConns, maxIdleConns int) (*DB, error) {
 		return nil, fmt.Errorf("failed to ping database: %w", err)
 	}
 
-	return &DB{db}, nil
+	return &DB{DB: db}, nil
 }
 
 // NewDBFromGorm 包装一个已有的 gorm.DB 连接，便于测试时注入自定义配置。
 func NewDBFromGorm(db *gorm.DB) *DB {
-	return &DB{db}
+	return &DB{DB: db}
 }
 
 // Migrate 为简体、繁体两套表创建全部表结构、索引与初始数据。
