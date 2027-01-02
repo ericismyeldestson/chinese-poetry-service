@@ -15,12 +15,22 @@ func TestPublicRoutes(t *testing.T) {
 		path, accept, content string
 		status                int
 	}{
-		{"/", "*/*", "application/json", 200}, {"/", "application/json", "application/json", 200},
+		{"/", "*/*", "application/json", 200},
+		{"/", "application/json", "application/json", 200},
 		{"/", "text/html,application/xhtml+xml,*/*;q=0.8", "text/html", 200},
-		{"/search?q=abc", "", "text/html", 200}, {"/poem", "", "text/html", 200}, {"/authors", "", "text/html", 200}, {"/favorites", "", "text/html", 200}, {"/docs", "", "text/html", 200},
-		{"/assets/app.js", "", "text/javascript", 200}, {"/assets/site.css", "", "text/css", 200},
-		{"/assets/seal.png", "", "image/png", 200}, {"/assets/river.webp", "", "image/webp", 200},
-		{"/assets/", "", "", 404}, {"/data/poetry.db", "", "", 404}, {"/assets/../config.yaml", "", "", 404}, {"/playground", "", "", 404},
+		{"/search?q=abc", "", "text/html", 200},
+		{"/poem", "", "text/html", 200},
+		{"/authors", "", "text/html", 200},
+		{"/favorites", "", "text/html", 200},
+		{"/docs", "", "text/html", 200},
+		{"/assets/app.js", "", "text/javascript", 200},
+		{"/assets/site.css", "", "text/css", 200},
+		{"/assets/seal.png", "", "image/png", 200},
+		{"/assets/river.webp", "", "image/webp", 200},
+		{"/assets/", "", "", 404},
+		{"/data/poetry.db", "", "", 404},
+		{"/assets/../config.yaml", "", "", 404},
+		{"/playground", "", "", 404},
 	} {
 		req := httptest.NewRequest("GET", tc.path, nil)
 		req.Header.Set("Accept", tc.accept)

@@ -25,8 +25,10 @@ func TestSnapshotIsolationAndSampling(t *testing.T) {
 		id, author, dynasty, kind int64
 		title                     string
 	}{
-		{LangHans, 7, 21, 6, 11, "甲"}, {LangHans, 8200000000000001, 21, 6, 12, "乙"},
-		{LangHans, 99, 22, 6, 11, "丙"}, {LangHans, 100, 22, 7, 12, "丁"},
+		{LangHans, 7, 21, 6, 11, "甲"},
+		{LangHans, 8200000000000001, 21, 6, 12, "乙"},
+		{LangHans, 99, 22, 6, 11, "丙"},
+		{LangHans, 100, 22, 7, 12, "丁"},
 		{LangHant, 7, 23, 7, 12, "繁"},
 	} {
 		p := Poem{ID: row.id, Title: row.title, AuthorID: &row.author, DynastyID: &row.dynasty, TypeID: &row.kind, Content: []byte("[]")}

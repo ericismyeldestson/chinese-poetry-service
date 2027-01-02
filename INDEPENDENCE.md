@@ -17,6 +17,10 @@ obligations, and source-data notices remain intact.
 - The first standalone release is `v2.0.0`. The data job verifies the annotated
   tag and target repository, then validates and publishes an immutable data
   Release. The image job accepts the verified data Release ID from that job.
+- The annotated `v2.1.0` main tag only publishes an application image. It
+  consumes immutable `v2.0.0` data Release ID `501984397`, including the
+  verified database attestation. It does not trigger Release Data. The data
+  manifest, data version, existing REST paths and discovery JSON stay stable.
 - Future patch releases must explicitly select the data Release they consume.
 - Containers and databases must not depend on mutable `latest` artifacts.
 - Every database release identifies its schema, generator, and exact source

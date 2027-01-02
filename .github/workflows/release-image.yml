@@ -1,6 +1,10 @@
 name: Release Image
 
 on:
+  # v2.1.0 is an image-only release. The data workflow stays on v2.0.0.
+  push:
+    tags:
+      - v2.1.0
   workflow_call:
     inputs:
       release_tag:
@@ -35,6 +39,7 @@ jobs:
       data_tag: ${{ steps.data.outputs.tag }}
     permissions:
       contents: read
+      attestations: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -63,13 +68,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
           RELEASE_SHA: ${{ inputs.release_sha || github.sha }}
-          DATA_RELEASE_ID: ${{ inputs.data_release_id }}
+          DATA_RELEASE_ID: ${{ inputs.data_release_id || '501984397' }}
         run: |
           set -euo pipefail
-          [[ $RELEASE_TAG == v2.0.0 && $GITHUB_REF == "refs/tags/$RELEASE_TAG" ]]
-          [[ $DATA_RELEASE_ID =~ ^[1-9][0-9]*$ && $RELEASE_SHA == "$GITHUB_SHA" ]]
+          [[ $GITHUB_REF == "refs/tags/$RELEASE_TAG" && $RELEASE_SHA == "$GITHUB_SHA" ]] || exit 1
+          [[ $(git cat-file -t "$GITHUB_REF") == tag ]] || exit 1
+          [[ $(git rev-parse "${GITHUB_REF}^{commit}") == "$RELEASE_SHA" ]] || exit 1
           DATA_TAG=$(jq -er '.distribution.data_release_tag' data/source-manifest.json)
-          [[ $DATA_TAG == "$RELEASE_TAG" ]]
+          [[ $DATA_TAG == v2.0.0 && $DATA_RELEASE_ID == 501984397 ]] || exit 1
+          case "$RELEASE_TAG" in
+            v2.0.0) [[ $RELEASE_TAG == "$DATA_TAG" ]] || exit 1 ;;
+            v2.1.0) [[ $(git rev-parse refs/remotes/origin/main) == "$RELEASE_SHA" ]] || exit 1 ;;
+            *) echo "Unsupported image release tag" >&2; exit 1 ;;
+          esac
           jq -e --arg repo "https://github.com/${GITHUB_REPOSITORY}.git" \
             --argjson id "$GITHUB_REPOSITORY_ID" '
               .pipeline.repository == $repo and .distribution.repository_id == $id
@@ -112,6 +123,11 @@ jobs:
             echo "Data release manifest does not identify the data tag commit" >&2
             exit 1
           }
+          gh attestation verify data-release/poetry.db.gz \
+            --repo "$GITHUB_REPOSITORY" --source-digest "$DATA_COMMIT" \
+            --source-ref "refs/tags/$DATA_TAG" --signer-digest "$DATA_COMMIT" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release-data.yml" \
+            --deny-self-hosted-runners
           git merge-base --is-ancestor "$DATA_COMMIT" "$RELEASE_SHA" || {
             echo "Image source is not descended from its data-release source" >&2
             exit 1
@@ -338,6 +354,16 @@ jobs:
               "http://$address/graphql" |
               jq -e '(.errors | length) == 0 and .data.poems.totalCount == 372239 and
                 (.data.poems.edges | length) == 1' >/dev/null
+            if [[ $GITHUB_REF_NAME == v2.1.0 ]]; then
+              curl -fsS --max-time 15 -H 'Accept: text/html' "http://$address/" |
+                grep -F '中国古诗词' >/dev/null
+              curl -fsS --max-time 15 "http://$address/docs" |
+                grep -F 'GraphQL' >/dev/null
+              curl -fsS --max-time 15 "http://$address/" |
+                jq -e '.rest == "/api/v1" and .graphql == "/graphql"' >/dev/null
+              curl -fsS --max-time 15 "http://$address/api/v1/poems/random" |
+                jq -e '.id != null and (.content | type == "array")' >/dev/null
+            fi
             docker rm -f "$container" >/dev/null
             container=
             docker volume rm "$volume" >/dev/null

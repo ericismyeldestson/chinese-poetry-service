@@ -36,13 +36,13 @@ func NewSnapshotRepository(db *DB) (*Repository, error) {
 	return r, nil
 }
 
-func indexPoems(db *DB, lang Lang) (*poemIndex, error) {
+func indexPoems(db *DB, lang Lang) (idx *poemIndex, err error) {
 	rows, err := db.Table(PoemsTable(lang)).Select("id, author_id, dynasty_id, type_id").Rows()
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-	idx := &poemIndex{
+	defer func() { err = errors.Join(err, rows.Close()) }()
+	idx = &poemIndex{
 		byAuthor: make(map[int64][]int64), byDynasty: make(map[int64][]int64),
 		byType: make(map[int64][]int64), authorsByDynasty: make(map[int64]int),
 	}
