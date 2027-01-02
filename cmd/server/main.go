@@ -27,6 +27,7 @@ import (
 	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph"
 	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/graph/generated"
 	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/logger"
+	"github.com/ericismyeldestson/chinese-poetry-service/v2/internal/website"
 )
 
 func newGraphQLServer(resolver *graph.Resolver, cfg config.GraphQLConfig) *handler.Server {
@@ -135,13 +136,17 @@ func main() {
 	defer func() { _ = db.Close() }()
 
 	// 创建仓储
-	repo := database.NewRepository(db)
+	repo, err := database.NewSnapshotRepository(db)
+	if err != nil {
+		logger.Fatal("Failed to index database", zap.Error(err))
+	}
 
 	// 创建 GraphQL resolver
 	resolver := graph.NewResolver(db, repo)
 
 	// 初始化 Gin 路由
 	router := rest.SetupRouter(cfg, db, repo)
+	website.Register(router)
 
 	// 注册 GraphQL 相关路由
 	router.POST("/graphql", graphqlHandler(resolver, cfg.GraphQL))

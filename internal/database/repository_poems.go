@@ -190,7 +190,9 @@ func (r *Repository) ListPoemsWithFilter(limit, offset int, dynastyID, authorID 
 
 	// 先取满足条件的总数
 	var totalCount int64
-	if err := query.Count(&totalCount).Error; err != nil {
+	if ids, ok := r.candidates(dynastyID, authorID, typeIDs); ok {
+		totalCount = int64(len(ids))
+	} else if err := query.Count(&totalCount).Error; err != nil {
 		return nil, 0, err
 	}
 
@@ -209,8 +211,18 @@ func (r *Repository) ListPoemsWithFilter(limit, offset int, dynastyID, authorID 
 }
 
 // GetRandomPoem 按可选条件随机返回一首诗词，多个体裁之间为 OR 关系。
-// 采用「先 COUNT 再随机 OFFSET」的方式，保证结果在过滤集合内均匀分布。
+// 从只读快照中等概率抽取真实 ID，复杂筛选继续使用计数与随机偏移。
 func (r *Repository) GetRandomPoem(dynastyID, authorID *int64, typeIDs []int64) (*Poem, error) {
+	if ids, ok := r.candidates(dynastyID, authorID, typeIDs); ok {
+		if len(ids) == 0 {
+			return nil, gorm.ErrRecordNotFound
+		}
+		pos, err := rand.Int(rand.Reader, big.NewInt(int64(len(ids))))
+		if err != nil {
+			return nil, err
+		}
+		return r.GetPoemByID(strconv.FormatInt(ids[pos.Int64()], 10))
+	}
 	poemTable := r.poemsTable()
 
 	// 把过滤条件统一附加到查询上
